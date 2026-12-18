@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #F5EEDC;
+  --cream-surface: #FBF6E9;
+  --line: #E2D6B8;
+  --navy: #0B1F3A;
+  --blue: #1F4E8C;
+  --blue-hover: #173D70;
+  --blue-light: #A9C7E8;
+  --gold: #C99A3B;
+  --income: #2E7D5B;
+  --expense: #B5482C;
+  --error-text: #A8432A;
+  --amber: #B45309;
+  --muted: #5A6678;
+
+  --surface-tint-blue: #EBF2FA;
+  --surface-tint-expense: #F8EAE5;
+  --surface-tint-income: #E9F3EE;
+  --surface-tint-gold: #F7EEDB;
+  --surface-tint-amber: #FEF3C7;
+  --shadow-warm: 0 10px 26px -10px rgba(11, 31, 58, 0.08), 0 2px 6px -1px rgba(11, 31, 58, 0.04);
+}
+
+@theme {
+  --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--cream);
+    color: var(--navy);
+    font-family: var(--font-sans);
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--blue);
+    color: var(--cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+}
+
+.ledger-page-bg {
+  background-color: var(--cream);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(226, 214, 184, 0.55) 31px,
+    rgba(226, 214, 184, 0.55) 32px
+  );
+}
+
+.ledger-card {
+  background-color: var(--cream-surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-warm);
+}
+
+.banknote-hero {
+  background-color: var(--navy);
+  color: var(--cream);
+  box-shadow: 0 18px 40px -16px rgba(11, 31, 58, 0.35);
+}
+
+.banknote-guilloche {
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(169, 199, 232, 0.09) 0%, transparent 52%),
+    repeating-linear-gradient(
+      35deg,
+      rgba(201, 154, 59, 0.05) 0,
+      rgba(201, 154, 59, 0.05) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      -35deg,
+      rgba(169, 199, 232, 0.04) 0,
+      rgba(169, 199, 232, 0.04) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-primary-ledger {
+  background-color: var(--blue);
+  color: var(--cream);
+  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-primary-ledger:hover {
+  background-color: var(--blue-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -4px rgba(31, 78, 140, 0.35);
+}
+
+.btn-primary-ledger:active {
+  transform: translateY(0);
+}
+
+@keyframes mw-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mw-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mw-bar-rise {
+  from {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes mw-draw-line {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes mw-ring-enter {
+  from {
+    opacity: 0.2;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes mw-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-mw-fade-up {
+  animation: mw-fade-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mw-modal-in {
+  animation: mw-modal-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mw-bar-rise {
+  transform-origin: bottom;
+  animation: mw-bar-rise 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mw-draw-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: mw-draw-line 1800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-mw-ring-enter {
+  animation: mw-ring-enter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mw-intro-bar {
+  transform-origin: left;
+  animation: mw-progress-fill 3500ms linear forwards;
+}
+
+.coin-stage-3d {
+  perspective: 900px;
+}
+
+.coin-progress-filter {
+  filter: grayscale(calc(1 - var(--progress, 0)))
+    contrast(calc(0.8 + 0.2 * var(--progress, 0)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mw-fade-up,
+  .animate-mw-modal-in,
+  .animate-mw-bar-rise,
+  .animate-mw-draw-line,
+  .animate-mw-ring-enter,
+  .animate-mw-intro-bar {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .coin-progress-filter {
+    filter: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

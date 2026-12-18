@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "MoneyWise",
+  "short_name": "MoneyWise",
+  "description": "Make Every Rupee Count — browser-only pocket-money and savings tracker for school students.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "theme_color": "#0B1F3A",
+  "background_color": "#F5EEDC",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
