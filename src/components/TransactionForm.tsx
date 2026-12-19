@@ -137,15 +137,15 @@ export function TransactionForm({
         <span className="mb-1.5 block font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
           Transaction Type
         </span>
-        <div className="grid grid-cols-2 gap-2 rounded-lg border border-[var(--line)] bg-[var(--cream)] p-1">
+        <div className="grid grid-cols-2 gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-1">
           <button
             type="button"
             onClick={() => handleTypeChange('out')}
             aria-pressed={draft.type === 'out'}
-            className={`flex min-h-[44px] items-center justify-center gap-2 rounded-md px-3 text-sm font-bold transition-colors whitespace-nowrap ${
+            className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 text-sm font-bold transition-colors whitespace-nowrap ${
               draft.type === 'out'
-                ? 'bg-[var(--surface-tint-expense)] text-[var(--expense)] ring-1 ring-[var(--expense)]'
-                : 'text-[var(--muted)] hover:text-[var(--navy)]'
+                ? 'bg-[var(--surface-tint-coral)] text-[var(--coral)] ring-1 ring-[var(--coral)]'
+                : 'text-[var(--muted)] hover:text-[var(--white)]'
             }`}
           >
             <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -155,10 +155,10 @@ export function TransactionForm({
             type="button"
             onClick={() => handleTypeChange('in')}
             aria-pressed={draft.type === 'in'}
-            className={`flex min-h-[44px] items-center justify-center gap-2 rounded-md px-3 text-sm font-bold transition-colors whitespace-nowrap ${
+            className={`flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-3 text-sm font-bold transition-colors whitespace-nowrap ${
               draft.type === 'in'
-                ? 'bg-[var(--surface-tint-income)] text-[var(--income)] ring-1 ring-[var(--income)]'
-                : 'text-[var(--muted)] hover:text-[var(--navy)]'
+                ? 'bg-[var(--surface-tint-emerald)] text-[var(--mint)] ring-1 ring-[var(--emerald)]'
+                : 'text-[var(--muted)] hover:text-[var(--white)]'
             }`}
           >
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
@@ -166,7 +166,7 @@ export function TransactionForm({
           </button>
         </div>
         {errors.type && (
-          <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]">
+          <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{errors.type}</span>
           </p>
@@ -194,14 +194,14 @@ export function TransactionForm({
             }}
             aria-invalid={Boolean(errors.date)}
             aria-describedby={errors.date ? `${formId}-date-err` : undefined}
-            className={`min-h-[44px] w-full rounded-lg border bg-[var(--cream-surface)] px-3.5 py-2.5 font-mono text-sm text-[var(--navy)] transition-colors focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream-surface)] focus:outline-none ${
-              errors.date ? 'border-[var(--error-text)]' : 'border-[var(--line)]'
+            className={`ctrl-input min-h-[44px] w-full rounded-lg px-3.5 py-2.5 font-mono text-sm transition-colors ${
+              errors.date ? 'border-[var(--coral)]' : ''
             }`}
           />
           {errors.date && (
             <p
               id={`${formId}-date-err`}
-              className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]"
+              className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]"
             >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.date}</span>
@@ -238,17 +238,15 @@ export function TransactionForm({
               aria-describedby={
                 errors.amount ? `${formId}-amount-err` : undefined
               }
-              className={`min-h-[44px] w-full rounded-lg border bg-[var(--cream-surface)] py-2.5 pr-3.5 pl-8 font-mono text-sm text-[var(--navy)] tabular-nums placeholder:text-[var(--muted)]/60 focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream-surface)] focus:outline-none ${
-                errors.amount
-                  ? 'border-[var(--error-text)]'
-                  : 'border-[var(--line)]'
+              className={`ctrl-input min-h-[44px] w-full rounded-lg py-2.5 pr-3.5 pl-8 font-mono text-sm tabular-nums ${
+                errors.amount ? 'border-[var(--coral)]' : ''
               }`}
             />
           </div>
           {errors.amount && (
             <p
               id={`${formId}-amount-err`}
-              className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]"
+              className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]"
             >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{errors.amount}</span>
@@ -277,17 +275,15 @@ export function TransactionForm({
           aria-describedby={
             errors.category ? `${formId}-cat-err` : undefined
           }
-          className={`min-h-[44px] w-full rounded-lg border bg-[var(--cream-surface)] px-3.5 py-2.5 text-sm text-[var(--navy)] focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream-surface)] focus:outline-none ${
-            errors.category
-              ? 'border-[var(--error-text)]'
-              : 'border-[var(--line)]'
+          className={`ctrl-input min-h-[44px] w-full rounded-lg px-3.5 py-2.5 text-sm ${
+            errors.category ? 'border-[var(--coral)]' : ''
           }`}
         >
           {categoriesForType.map((cat) => (
             <option
               key={cat}
               value={cat}
-              className="bg-[var(--cream-surface)] text-[var(--navy)]"
+              className="bg-[var(--surface-2)] text-[var(--white)]"
             >
               {cat}
             </option>
@@ -296,7 +292,7 @@ export function TransactionForm({
         {errors.category && (
           <p
             id={`${formId}-cat-err`}
-            className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]"
+            className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]"
           >
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{errors.category}</span>
@@ -316,7 +312,7 @@ export function TransactionForm({
           <span
             className={`font-mono text-[11px] tabular-nums ${
               draft.note.length > MAX_NOTE_LENGTH
-                ? 'font-semibold text-[var(--error-text)]'
+                ? 'font-semibold text-[var(--coral)]'
                 : 'text-[var(--muted)]'
             }`}
           >
@@ -334,16 +330,14 @@ export function TransactionForm({
           }}
           aria-invalid={Boolean(errors.note)}
           aria-describedby={errors.note ? `${formId}-note-err` : undefined}
-          className={`min-h-[44px] w-full rounded-lg border bg-[var(--cream-surface)] px-3.5 py-2.5 text-sm text-[var(--navy)] placeholder:text-[var(--muted)]/60 focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream-surface)] focus:outline-none ${
-            errors.note
-              ? 'border-[var(--error-text)]'
-              : 'border-[var(--line)]'
+          className={`ctrl-input min-h-[44px] w-full rounded-lg px-3.5 py-2.5 text-sm ${
+            errors.note ? 'border-[var(--coral)]' : ''
           }`}
         />
         {errors.note && (
           <p
             id={`${formId}-note-err`}
-            className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]"
+            className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]"
           >
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{errors.note}</span>
@@ -357,14 +351,14 @@ export function TransactionForm({
           <button
             type="button"
             onClick={onCancel}
-            className="min-h-[44px] rounded-lg border border-[var(--navy)] bg-transparent px-5 py-2.5 text-sm font-semibold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+            className="btn-secondary-ctrl min-h-[44px] rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap"
           >
             Cancel
           </button>
         )}
         <button
           type="submit"
-          className="btn-primary-ledger min-h-[44px] rounded-lg px-6 py-2.5 text-sm font-bold whitespace-nowrap"
+          className="btn-primary-ctrl min-h-[44px] rounded-lg px-6 py-2.5 text-sm font-bold whitespace-nowrap"
         >
           {submitLabel ??
             (editingTransaction ? 'Save Changes' : 'Add Transaction')}

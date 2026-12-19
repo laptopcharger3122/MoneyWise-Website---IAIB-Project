@@ -168,14 +168,14 @@ export function SettingsView({
       {/* Workspace Data Summary */}
       <section
         aria-label="Local storage data status"
-        className="ledger-card rounded-xl p-5 sm:p-6"
+        className="ctrl-card rounded-2xl p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--blue)]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--mint)]">
               Local Data Control
             </p>
-            <h2 className="mt-1 font-serif text-2xl text-[var(--navy)]">
+            <h2 className="mt-1 font-sans text-2xl font-extrabold tracking-tight text-[var(--white)]">
               Browser-Only Persistence
             </h2>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
@@ -189,10 +189,10 @@ export function SettingsView({
               role="status"
               className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs font-semibold whitespace-nowrap ${
                 offlineStatus === 'ready'
-                  ? 'border-[var(--income)]/40 bg-[var(--surface-tint-income)] text-[var(--income)]'
+                  ? 'border-[var(--emerald)]/50 bg-[var(--surface-tint-emerald)] text-[var(--mint)]'
                   : offlineStatus === 'offline'
-                    ? 'border-[var(--gold)] bg-[var(--surface-tint-gold)] text-[var(--navy)]'
-                    : 'border-[var(--blue)]/35 bg-[var(--surface-tint-blue)] text-[var(--blue)]'
+                    ? 'border-[var(--amber)]/50 bg-[var(--surface-tint-amber)] text-[var(--amber)]'
+                    : 'border-[var(--mint)]/40 bg-[var(--surface-tint-mint)] text-[var(--mint)]'
               }`}
             >
               {offlineStatus === 'ready' ? (
@@ -214,9 +214,9 @@ export function SettingsView({
               </span>
             </span>
 
-            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--navy)]">
+            <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[var(--white)]">
               <ShieldCheck
-                className="h-4 w-4 text-[var(--income)]"
+                className="h-4 w-4 text-[var(--mint)]"
                 aria-hidden="true"
               />
               <span>
@@ -228,12 +228,12 @@ export function SettingsView({
           </div>
         </div>
 
-        <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[var(--line)] pt-5 sm:grid-cols-4">
+        <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[var(--border)] pt-5 sm:grid-cols-4">
           <div>
             <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               Dataset Mode
             </dt>
-            <dd className="mt-1 text-sm font-bold text-[var(--navy)]">
+            <dd className="mt-1 text-sm font-bold text-[var(--white)]">
               {meta.isDemoData ? 'DEMO DATA – fictional' : 'Personal Tracker'}
             </dd>
           </div>
@@ -241,7 +241,7 @@ export function SettingsView({
             <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               Saved Transactions
             </dt>
-            <dd className="mt-1 font-mono text-sm font-bold text-[var(--navy)] tabular-nums">
+            <dd className="mt-1 font-mono text-sm font-bold text-[var(--white)] tabular-nums">
               {transactionCount}
             </dd>
           </div>
@@ -249,7 +249,7 @@ export function SettingsView({
             <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               Savings Goal
             </dt>
-            <dd className="mt-1 text-sm font-bold text-[var(--navy)]">
+            <dd className="mt-1 text-sm font-bold text-[var(--white)]">
               {hasGoal ? 'Configured' : 'Not set'}
             </dd>
           </div>
@@ -257,7 +257,7 @@ export function SettingsView({
             <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               Category Budgets
             </dt>
-            <dd className="mt-1 font-mono text-sm font-bold text-[var(--navy)] tabular-nums">
+            <dd className="mt-1 font-mono text-sm font-bold text-[var(--white)] tabular-nums">
               {configuredBudgetCount} active
             </dd>
           </div>
@@ -267,13 +267,13 @@ export function SettingsView({
       {/* Monthly Category Budgets Editor */}
       <section
         aria-label="Monthly category budgets"
-        className="ledger-card rounded-xl rounded-tr-3xl p-5 sm:p-6"
+        className="ctrl-card rounded-2xl rounded-tr-sm p-5 sm:p-6"
       >
-        <div className="mb-5 border-b border-[var(--line)] pb-4">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--blue)]">
+        <div className="mb-5 border-b border-[var(--border)] pb-4">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--mint)]">
             Spending Caps
           </p>
-          <h2 className="mt-1 font-serif text-2xl text-[var(--navy)]">
+          <h2 className="mt-1 font-sans text-2xl font-extrabold tracking-tight text-[var(--white)]">
             Monthly Category Budgets
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
@@ -293,12 +293,12 @@ export function SettingsView({
               return (
                 <div
                   key={category}
-                  className="rounded-lg border border-[var(--line)] bg-[var(--cream)] p-3.5"
+                  className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3.5"
                 >
                   <div className="mb-1.5 flex items-center justify-between gap-2">
                     <label
                       htmlFor={inputId}
-                      className="text-xs font-bold text-[var(--navy)]"
+                      className="text-xs font-bold text-[var(--white)]"
                     >
                       {category}
                     </label>
@@ -318,7 +318,7 @@ export function SettingsView({
                           }
                           setBudgetSavedNotice(false);
                         }}
-                        className="font-mono text-[11px] font-semibold text-[var(--muted)] underline-offset-2 hover:text-[var(--navy)] hover:underline"
+                        className="font-mono text-[11px] font-semibold text-[var(--muted)] underline-offset-2 hover:text-[var(--lime)] hover:underline"
                       >
                         Clear
                       </button>
@@ -351,8 +351,8 @@ export function SettingsView({
                       }}
                       aria-invalid={Boolean(err)}
                       aria-describedby={err ? `${inputId}-err` : undefined}
-                      className={`min-h-[44px] w-full rounded-lg border bg-[var(--cream-surface)] py-2 pr-3 pl-7 font-mono text-sm text-[var(--navy)] tabular-nums placeholder:text-[var(--muted)]/60 focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream)] focus:outline-none ${
-                        err ? 'border-[var(--error-text)]' : 'border-[var(--line)]'
+                      className={`ctrl-input min-h-[44px] w-full rounded-lg bg-[var(--bg)] py-2 pr-3 pl-7 font-mono text-sm tabular-nums ${
+                        err ? 'border-[var(--coral)]' : ''
                       }`}
                     />
                   </div>
@@ -360,7 +360,7 @@ export function SettingsView({
                   {err && (
                     <p
                       id={`${inputId}-err`}
-                      className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-[var(--error-text)]"
+                      className="mt-1.5 flex items-start gap-1.5 text-xs font-medium text-[var(--coral)]"
                     >
                       <AlertCircle
                         className="mt-0.5 h-3.5 w-3.5 shrink-0"
@@ -378,7 +378,7 @@ export function SettingsView({
             {budgetSavedNotice ? (
               <span
                 role="status"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--income)]"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--mint)]"
               >
                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                 <span>Monthly budgets saved</span>
@@ -389,7 +389,7 @@ export function SettingsView({
 
             <button
               type="submit"
-              className="btn-primary-ledger min-h-[44px] rounded-lg px-5 py-2.5 text-sm font-bold whitespace-nowrap"
+              className="btn-primary-ctrl min-h-[44px] rounded-lg px-5 py-2.5 text-sm font-bold whitespace-nowrap"
             >
               Save Budgets
             </button>
@@ -400,13 +400,13 @@ export function SettingsView({
       {/* Export & Import JSON Backup */}
       <section
         aria-label="Backup and restore"
-        className="ledger-card rounded-xl p-5 sm:p-6"
+        className="ctrl-card rounded-2xl p-5 sm:p-6"
       >
-        <div className="mb-4 border-b border-[var(--line)] pb-3">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--blue)]">
+        <div className="mb-4 border-b border-[var(--border)] pb-3">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--mint)]">
             Full Snapshot Portability
           </p>
-          <h2 className="mt-1 font-serif text-2xl text-[var(--navy)]">
+          <h2 className="mt-1 font-sans text-2xl font-extrabold tracking-tight text-[var(--white)]">
             Backup &amp; Restore
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
@@ -424,7 +424,7 @@ export function SettingsView({
               setExportNotice(true);
               window.setTimeout(() => setExportNotice(false), 3000);
             }}
-            className="btn-primary-ledger inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold whitespace-nowrap"
+            className="btn-primary-ctrl inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold whitespace-nowrap"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Export backup</span>
@@ -441,7 +441,7 @@ export function SettingsView({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--navy)] bg-[var(--cream-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+            className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold whitespace-nowrap"
           >
             <Upload className="h-4 w-4" aria-hidden="true" />
             <span>Import backup</span>
@@ -450,7 +450,7 @@ export function SettingsView({
           {exportNotice && (
             <span
               role="status"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--income)]"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--mint)]"
             >
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               <span>Backup JSON downloaded</span>
@@ -461,7 +461,7 @@ export function SettingsView({
         {importError && (
           <div
             role="alert"
-            className="mt-4 flex items-start gap-2.5 rounded-lg border border-[var(--expense)] bg-[var(--surface-tint-expense)] px-4 py-3 text-xs font-medium text-[var(--error-text)] sm:text-sm"
+            className="mt-4 flex items-start gap-2.5 rounded-lg border border-[var(--coral)]/60 bg-[var(--surface-tint-coral)] px-4 py-3 text-xs font-medium text-[var(--coral)] sm:text-sm"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{importError}</span>
@@ -474,9 +474,9 @@ export function SettingsView({
         aria-label="Data management actions"
         className="grid grid-cols-1 gap-4 md:grid-cols-2"
       >
-        <div className="ledger-card flex flex-col justify-between rounded-lg p-5 sm:p-6">
+        <div className="ctrl-card flex flex-col justify-between rounded-2xl p-5 sm:p-6">
           <div>
-            <h3 className="font-serif text-xl text-[var(--navy)]">
+            <h3 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
               Start with Empty Tracker
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
@@ -489,7 +489,7 @@ export function SettingsView({
             <button
               type="button"
               onClick={onRequestStartEmpty}
-              className="btn-primary-ledger inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold whitespace-nowrap"
+              className="btn-primary-ctrl inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold whitespace-nowrap"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               <span>Start with empty tracker</span>
@@ -497,9 +497,9 @@ export function SettingsView({
           </div>
         </div>
 
-        <div className="ledger-card flex flex-col justify-between rounded-lg p-5 sm:p-6">
+        <div className="ctrl-card flex flex-col justify-between rounded-2xl p-5 sm:p-6">
           <div>
-            <h3 className="font-serif text-xl text-[var(--navy)]">
+            <h3 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
               Reload Demo Data
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
@@ -511,7 +511,7 @@ export function SettingsView({
             <button
               type="button"
               onClick={onRequestReloadDemo}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--navy)] px-4 py-2.5 text-sm font-semibold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+              className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold whitespace-nowrap"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>Reload demo data</span>
@@ -519,9 +519,9 @@ export function SettingsView({
           </div>
         </div>
 
-        <div className="ledger-card flex flex-col justify-between rounded-lg p-5 sm:p-6">
+        <div className="ctrl-card flex flex-col justify-between rounded-2xl p-5 sm:p-6">
           <div>
-            <h3 className="font-serif text-xl text-[var(--navy)]">
+            <h3 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
               Replay Welcome Intro
             </h3>
             <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
@@ -533,7 +533,7 @@ export function SettingsView({
             <button
               type="button"
               onClick={onReplayIntro}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--navy)] px-4 py-2.5 text-sm font-semibold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+              className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold whitespace-nowrap"
             >
               <Play className="h-4 w-4" aria-hidden="true" />
               <span>Replay intro</span>
@@ -541,12 +541,12 @@ export function SettingsView({
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-lg border border-[var(--expense)]/45 bg-[var(--surface-tint-expense)] p-5 shadow-[var(--shadow-warm)] sm:p-6">
+        <div className="flex flex-col justify-between rounded-2xl border border-[var(--coral)]/50 bg-[var(--surface-tint-coral)] p-5 shadow-[var(--shadow-card)] sm:p-6">
           <div>
-            <h3 className="font-serif text-xl text-[var(--expense)]">
+            <h3 className="font-sans text-xl font-extrabold tracking-tight text-[var(--coral)]">
               Clear All Data
             </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-[var(--navy)]/85">
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--white)]/85">
               Permanently deletes all saved transactions and your active savings
               goal from local storage. This cannot be undone.
             </p>
@@ -555,7 +555,7 @@ export function SettingsView({
             <button
               type="button"
               onClick={onRequestClearAll}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--expense)] px-4 py-2.5 text-sm font-bold text-[var(--cream)] transition-opacity hover:opacity-95 whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[var(--coral)] px-4 py-2.5 text-sm font-bold text-[var(--bg)] transition-opacity hover:opacity-95 whitespace-nowrap"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
               <span>Clear all data</span>

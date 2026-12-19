@@ -9,12 +9,12 @@ import {
 } from './types';
 
 export const CATEGORY_COLORS: Record<ExpenseCategory, string> = {
-  'Food & Snacks': 'var(--blue)',
-  Travel: 'var(--blue-light)',
-  'Books & Education': 'var(--income)',
-  Entertainment: 'var(--gold)',
-  Shopping: 'var(--navy)',
-  Other: 'var(--expense)',
+  'Food & Snacks': 'var(--lime)',
+  Travel: 'var(--mint)',
+  'Books & Education': 'var(--emerald)',
+  Entertainment: 'var(--amber)',
+  Shopping: 'var(--white)',
+  Other: 'var(--coral)',
 };
 
 export function getLocalTodayISO(now: Date = new Date()): string {

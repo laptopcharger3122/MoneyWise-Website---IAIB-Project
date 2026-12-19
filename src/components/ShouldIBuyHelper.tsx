@@ -359,25 +359,25 @@ export function ShouldIBuyHelper({
     decisionResult?.verdict === 'go_ahead'
       ? {
           container:
-            'border-[var(--income)] bg-[var(--surface-tint-income)] text-[var(--navy)]',
-          badge: 'bg-[var(--income)] text-[var(--cream)]',
+            'border-[var(--emerald)]/60 bg-[var(--surface-tint-emerald)] text-[var(--white)]',
+          badge: 'bg-[var(--emerald)] text-[var(--bg)]',
           Icon: CheckCircle2,
-          iconColor: 'text-[var(--income)]',
+          iconColor: 'text-[var(--mint)]',
         }
       : decisionResult?.verdict === 'wait_7_days'
         ? {
             container:
-              'border-[var(--amber)] bg-[var(--surface-tint-amber)] text-[var(--navy)]',
-            badge: 'bg-[var(--amber)] text-[var(--cream)]',
+              'border-[var(--amber)]/60 bg-[var(--surface-tint-amber)] text-[var(--white)]',
+            badge: 'bg-[var(--amber)] text-[var(--bg)]',
             Icon: Clock,
             iconColor: 'text-[var(--amber)]',
           }
         : {
             container:
-              'border-[var(--expense)] bg-[var(--surface-tint-expense)] text-[var(--navy)]',
-            badge: 'bg-[var(--expense)] text-[var(--cream)]',
+              'border-[var(--coral)]/60 bg-[var(--surface-tint-coral)] text-[var(--white)]',
+            badge: 'bg-[var(--coral)] text-[var(--bg)]',
             Icon: ShieldAlert,
-            iconColor: 'text-[var(--expense)]',
+            iconColor: 'text-[var(--coral)]',
           };
 
   const stepProgressLabel =
@@ -392,15 +392,15 @@ export function ShouldIBuyHelper({
       ref={sectionRef}
       id="should-i-buy-helper"
       aria-label="Should I buy this decision helper"
-      className="ledger-card rounded-xl rounded-tr-3xl p-5 sm:p-6"
+      className="ctrl-card ctrl-card-notch rounded-2xl rounded-tr-sm p-5 sm:p-6"
     >
       {/* Card Header */}
-      <div className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[var(--line)] pb-4">
+      <div className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
         <div className="min-w-0">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--blue)]">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--mint)]">
             Rule-based decision helper · not financial advice
           </p>
-          <h2 className="mt-1 font-serif text-2xl text-[var(--navy)]">
+          <h2 className="mt-1 font-sans text-2xl font-extrabold tracking-tight text-[var(--white)]">
             &ldquo;Should I buy this?&rdquo;
           </h2>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
@@ -410,8 +410,8 @@ export function ShouldIBuyHelper({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3 py-2 font-mono text-[11px] font-semibold text-[var(--navy)] tabular-nums">
-            <MessageSquare className="h-3.5 w-3.5 text-[var(--blue)]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 font-mono text-[11px] font-semibold text-[var(--white)] tabular-nums">
+            <MessageSquare className="h-3.5 w-3.5 text-[var(--lime)]" aria-hidden="true" />
             <span>{stepProgressLabel}</span>
           </span>
 
@@ -419,7 +419,7 @@ export function ShouldIBuyHelper({
             <button
               type="button"
               onClick={handleBack}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] px-3.5 py-2 text-xs font-semibold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+              className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back</span>
@@ -430,7 +430,7 @@ export function ShouldIBuyHelper({
             <button
               type="button"
               onClick={() => handleRestart(null)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2 text-xs font-semibold text-[var(--navy)] transition-colors hover:border-[var(--navy)] whitespace-nowrap"
+              className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Restart</span>
@@ -446,12 +446,12 @@ export function ShouldIBuyHelper({
             {transcript.map((entry) => (
               <div key={entry.key} className="space-y-1.5">
                 <div className="flex justify-start">
-                  <div className="max-w-[88%] rounded-xl rounded-tl-sm border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2 text-xs text-[var(--muted)] sm:max-w-[75%]">
+                  <div className="max-w-[88%] rounded-xl rounded-tl-sm border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-xs text-[var(--muted)] sm:max-w-[75%]">
                     {entry.question}
                   </div>
                 </div>
                 <div className="flex justify-end">
-                  <div className="max-w-[88%] rounded-xl rounded-tr-sm bg-[var(--blue)] px-3.5 py-2 text-xs font-bold text-[var(--cream)] sm:max-w-[75%]">
+                  <div className="max-w-[88%] rounded-xl rounded-tr-sm bg-[var(--lime)] px-3.5 py-2 text-xs font-bold text-[var(--bg)] shadow-[var(--glow-lime-soft)] sm:max-w-[75%]">
                     {entry.answer}
                   </div>
                 </div>
@@ -465,17 +465,17 @@ export function ShouldIBuyHelper({
           ref={activeStepRef}
           tabIndex={-1}
           aria-live="polite"
-          className="rounded-xl border border-[var(--navy)]/20 bg-[var(--cream)] p-4 focus:outline-none sm:p-5"
+          className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-2)] p-4 focus:outline-none sm:p-5"
         >
           {step === 0 && (
             <form onSubmit={handleStartQuestions} noValidate className="space-y-4">
               <div className="flex items-start gap-2.5">
                 <MessageSquare
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--blue)]"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[var(--lime)]"
                   aria-hidden="true"
                 />
                 <div>
-                  <p className="text-sm font-bold text-[var(--navy)]">
+                  <p className="text-sm font-bold text-[var(--white)]">
                     What are you thinking of buying, and how much does it cost?
                   </p>
                   <p className="mt-0.5 text-xs text-[var(--muted)]">
@@ -496,7 +496,7 @@ export function ShouldIBuyHelper({
                     <span
                       className={`font-mono text-[11px] tabular-nums ${
                         itemName.length > MAX_ITEM_NAME_LENGTH
-                          ? 'font-semibold text-[var(--error-text)]'
+                          ? 'font-semibold text-[var(--coral)]'
                           : 'text-[var(--muted)]'
                       }`}
                     >
@@ -516,16 +516,14 @@ export function ShouldIBuyHelper({
                     aria-describedby={
                       step0Errors.itemName ? `${formId}-item-err` : undefined
                     }
-                    className={`min-h-[44px] w-full rounded-lg border bg-[var(--cream-surface)] px-3.5 py-2.5 text-sm text-[var(--navy)] placeholder:text-[var(--muted)]/65 focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream)] focus:outline-none ${
-                      step0Errors.itemName
-                        ? 'border-[var(--error-text)]'
-                        : 'border-[var(--line)]'
+                    className={`ctrl-input min-h-[44px] w-full rounded-lg bg-[var(--bg)] px-3.5 py-2.5 text-sm ${
+                      step0Errors.itemName ? 'border-[var(--coral)]' : ''
                     }`}
                   />
                   {step0Errors.itemName && (
                     <p
                       id={`${formId}-item-err`}
-                      className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]"
+                      className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]"
                     >
                       <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{step0Errors.itemName}</span>
@@ -562,17 +560,15 @@ export function ShouldIBuyHelper({
                       aria-describedby={
                         step0Errors.price ? `${formId}-price-err` : undefined
                       }
-                      className={`min-h-[44px] w-full rounded-lg border bg-[var(--cream-surface)] py-2.5 pr-3.5 pl-8 font-mono text-sm text-[var(--navy)] tabular-nums placeholder:text-[var(--muted)]/65 focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream)] focus:outline-none ${
-                        step0Errors.price
-                          ? 'border-[var(--error-text)]'
-                          : 'border-[var(--line)]'
+                      className={`ctrl-input min-h-[44px] w-full rounded-lg bg-[var(--bg)] py-2.5 pr-3.5 pl-8 font-mono text-sm tabular-nums ${
+                        step0Errors.price ? 'border-[var(--coral)]' : ''
                       }`}
                     />
                   </div>
                   {step0Errors.price && (
                     <p
                       id={`${formId}-price-err`}
-                      className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]"
+                      className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]"
                     >
                       <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{step0Errors.price}</span>
@@ -584,7 +580,7 @@ export function ShouldIBuyHelper({
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="submit"
-                  className="btn-primary-ledger min-h-[44px] rounded-lg px-5 py-2.5 text-xs font-bold whitespace-nowrap"
+                  className="btn-primary-ctrl min-h-[44px] rounded-lg px-5 py-2.5 text-xs font-bold whitespace-nowrap"
                 >
                   Start check
                 </button>
@@ -593,7 +589,7 @@ export function ShouldIBuyHelper({
               {skippedNotice && (
                 <p
                   role="status"
-                  className="flex items-start gap-2 rounded-lg border border-[var(--income)]/40 bg-[var(--surface-tint-income)] px-3.5 py-2.5 text-xs font-semibold text-[var(--income)]"
+                  className="flex items-start gap-2 rounded-lg border border-[var(--emerald)]/45 bg-[var(--surface-tint-emerald)] px-3.5 py-2.5 text-xs font-semibold text-[var(--mint)]"
                 >
                   <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{skippedNotice}</span>
@@ -604,10 +600,10 @@ export function ShouldIBuyHelper({
 
           {step === 1 && (
             <div className="space-y-3">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--blue)]">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--mint)]">
                 Question 1 of 4
               </p>
-              <p className="text-base font-bold text-[var(--navy)]">
+              <p className="text-base font-bold text-[var(--white)]">
                 Is this a need or a want?
               </p>
               <div
@@ -626,14 +622,14 @@ export function ShouldIBuyHelper({
                       aria-pressed={selected}
                       className={`flex min-h-[48px] flex-col items-start justify-center rounded-lg border px-3.5 py-2.5 text-left transition-colors ${
                         selected
-                          ? 'border-[var(--blue)] bg-[var(--blue)] text-[var(--cream)]'
-                          : 'border-[var(--line)] bg-[var(--cream-surface)] text-[var(--navy)] hover:border-[var(--navy)]'
+                          ? 'border-[var(--lime)] bg-[var(--lime)] text-[var(--bg)] shadow-[var(--glow-lime-soft)]'
+                          : 'border-[var(--border)] bg-[var(--bg)] text-[var(--white)] hover:border-[var(--lime)]/60'
                       }`}
                     >
                       <span className="text-sm font-bold">{opt.label}</span>
                       <span
                         className={`mt-0.5 text-[11px] leading-snug ${
-                          selected ? 'text-[var(--cream)]/85' : 'text-[var(--muted)]'
+                          selected ? 'text-[var(--bg)]/80' : 'text-[var(--muted)]'
                         }`}
                       >
                         {opt.hint}
@@ -647,10 +643,10 @@ export function ShouldIBuyHelper({
 
           {step === 2 && (
             <div className="space-y-3">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--blue)]">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--mint)]">
                 Question 2 of 4
               </p>
-              <p className="text-base font-bold text-[var(--navy)]">
+              <p className="text-base font-bold text-[var(--white)]">
                 How often will you use it?
               </p>
               <div
@@ -669,14 +665,14 @@ export function ShouldIBuyHelper({
                       aria-pressed={selected}
                       className={`flex min-h-[48px] flex-col items-start justify-center rounded-lg border px-3.5 py-2.5 text-left transition-colors ${
                         selected
-                          ? 'border-[var(--blue)] bg-[var(--blue)] text-[var(--cream)]'
-                          : 'border-[var(--line)] bg-[var(--cream-surface)] text-[var(--navy)] hover:border-[var(--navy)]'
+                          ? 'border-[var(--lime)] bg-[var(--lime)] text-[var(--bg)] shadow-[var(--glow-lime-soft)]'
+                          : 'border-[var(--border)] bg-[var(--bg)] text-[var(--white)] hover:border-[var(--lime)]/60'
                       }`}
                     >
                       <span className="text-sm font-bold">{opt.label}</span>
                       <span
                         className={`mt-0.5 text-[11px] leading-snug ${
-                          selected ? 'text-[var(--cream)]/85' : 'text-[var(--muted)]'
+                          selected ? 'text-[var(--bg)]/80' : 'text-[var(--muted)]'
                         }`}
                       >
                         {opt.hint}
@@ -690,10 +686,10 @@ export function ShouldIBuyHelper({
 
           {step === 3 && (
             <div className="space-y-3">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--blue)]">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--mint)]">
                 Question 3 of 4
               </p>
-              <p className="text-base font-bold text-[var(--navy)]">
+              <p className="text-base font-bold text-[var(--white)]">
                 Can it wait 7 days?
               </p>
               <p className="text-xs text-[var(--muted)]">
@@ -716,8 +712,8 @@ export function ShouldIBuyHelper({
                       aria-pressed={selected}
                       className={`min-h-[44px] min-w-[110px] rounded-lg border px-5 py-2.5 text-sm font-bold transition-colors ${
                         selected
-                          ? 'border-[var(--blue)] bg-[var(--blue)] text-[var(--cream)]'
-                          : 'border-[var(--line)] bg-[var(--cream-surface)] text-[var(--navy)] hover:border-[var(--navy)]'
+                          ? 'border-[var(--lime)] bg-[var(--lime)] text-[var(--bg)] shadow-[var(--glow-lime-soft)]'
+                          : 'border-[var(--border)] bg-[var(--bg)] text-[var(--white)] hover:border-[var(--lime)]/60'
                       }`}
                     >
                       {opt.label}
@@ -730,10 +726,10 @@ export function ShouldIBuyHelper({
 
           {step === 4 && (
             <div className="space-y-3">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--blue)]">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--mint)]">
                 Question 4 of 4
               </p>
-              <p className="text-base font-bold text-[var(--navy)]">
+              <p className="text-base font-bold text-[var(--white)]">
                 Do you already own something similar?
               </p>
               <div
@@ -752,8 +748,8 @@ export function ShouldIBuyHelper({
                       aria-pressed={selected}
                       className={`min-h-[44px] min-w-[110px] rounded-lg border px-5 py-2.5 text-sm font-bold transition-colors ${
                         selected
-                          ? 'border-[var(--blue)] bg-[var(--blue)] text-[var(--cream)]'
-                          : 'border-[var(--line)] bg-[var(--cream-surface)] text-[var(--navy)] hover:border-[var(--navy)]'
+                          ? 'border-[var(--lime)] bg-[var(--lime)] text-[var(--bg)] shadow-[var(--glow-lime-soft)]'
+                          : 'border-[var(--border)] bg-[var(--bg)] text-[var(--white)] hover:border-[var(--lime)]/60'
                       }`}
                     >
                       {opt.label}
@@ -767,7 +763,7 @@ export function ShouldIBuyHelper({
           {step === 'verdict' && decisionResult && (
             <div className="space-y-4">
               {/* Verdict Banner */}
-              <div className={`rounded-lg border p-4 ${verdictStyle.container}`}>
+              <div className={`rounded-xl border p-4 ${verdictStyle.container}`}>
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex items-start gap-2.5">
                     <verdictStyle.Icon
@@ -775,12 +771,12 @@ export function ShouldIBuyHelper({
                       aria-hidden="true"
                     />
                     <div className="min-w-0">
-                      <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--navy)]/75">
+                      <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--white)]/75">
                         {decisionResult.itemName
                           ? `${decisionResult.itemName} · ${formatINR(decisionResult.pricePaise)}`
                           : `Purchase check · ${formatINR(decisionResult.pricePaise)}`}
                       </p>
-                      <h3 className="mt-1 font-serif text-xl text-[var(--navy)] sm:text-2xl">
+                      <h3 className="mt-1 font-sans text-xl font-extrabold tracking-tight text-[var(--white)] sm:text-2xl">
                         Verdict: {decisionResult.verdictLabel}
                       </h3>
                     </div>
@@ -793,12 +789,12 @@ export function ShouldIBuyHelper({
                 </div>
 
                 {/* 2-4 Plain-Language Reasons */}
-                <ul className="mt-3 space-y-1.5 border-t border-[var(--navy)]/15 pt-3 text-xs leading-relaxed text-[var(--navy)] sm:text-sm">
+                <ul className="mt-3 space-y-1.5 border-t border-[var(--border-strong)] pt-3 text-xs leading-relaxed text-[var(--white)]/90 sm:text-sm">
                   {decisionResult.reasons.map((reason, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span
                         aria-hidden="true"
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--navy)]"
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--white)]"
                       />
                       <span>{reason}</span>
                     </li>
@@ -808,9 +804,9 @@ export function ShouldIBuyHelper({
 
               {/* Gentle Suggestion for Necessary Item Shortfall */}
               {decisionResult.needShortfallNote && (
-                <div className="flex items-start gap-2.5 rounded-lg border border-[var(--gold)] bg-[var(--surface-tint-gold)] p-3.5 text-xs leading-relaxed text-[var(--navy)] sm:text-sm">
+                <div className="flex items-start gap-2.5 rounded-xl border border-[var(--amber)]/50 bg-[var(--surface-tint-amber)] p-3.5 text-xs leading-relaxed text-[var(--white)] sm:text-sm">
                   <HeartHandshake
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--navy)]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--amber)]"
                     aria-hidden="true"
                   />
                   <span>{decisionResult.needShortfallNote}</span>
@@ -818,7 +814,7 @@ export function ShouldIBuyHelper({
               )}
 
               {/* Data-Based Facts */}
-              <div className="rounded-lg border border-[var(--line)] bg-[var(--cream-surface)] p-4">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 p-4">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                   Numbers from your real ledger
                 </p>
@@ -826,12 +822,12 @@ export function ShouldIBuyHelper({
                   {decisionResult.facts.map((fact) => (
                     <div
                       key={fact.id}
-                      className="rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2.5"
+                      className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5"
                     >
                       <dt className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                         {fact.label}
                       </dt>
-                      <dd className="mt-1 text-xs leading-relaxed font-semibold text-[var(--navy)]">
+                      <dd className="mt-1 text-xs leading-relaxed font-semibold text-[var(--white)]">
                         {fact.value}
                       </dd>
                     </div>
@@ -840,12 +836,12 @@ export function ShouldIBuyHelper({
               </div>
 
               {/* Expandable "How I decided" Breakdown */}
-              <div className="rounded-lg border border-[var(--line)] bg-[var(--cream-surface)]">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)]/60">
                 <button
                   type="button"
                   onClick={() => setShowBreakdown((v) => !v)}
                   aria-expanded={showBreakdown}
-                  className="flex min-h-[44px] w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-xs font-bold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5"
+                  className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-left text-xs font-bold text-[var(--white)] transition-colors hover:bg-[var(--surface)]"
                 >
                   <span>How I decided (rule breakdown)</span>
                   {showBreakdown ? (
@@ -856,15 +852,15 @@ export function ShouldIBuyHelper({
                 </button>
 
                 {showBreakdown && (
-                  <div className="border-t border-[var(--line)] px-4 py-3 text-xs">
-                    <ul className="divide-y divide-[var(--line)]">
+                  <div className="border-t border-[var(--border)] px-4 py-3 text-xs">
+                    <ul className="divide-y divide-[var(--border)]">
                       {decisionResult.scoreFactors.map((factor) => (
                         <li
                           key={factor.id}
                           className="flex flex-wrap items-center justify-between gap-2 py-2"
                         >
                           <div className="min-w-0">
-                            <p className="font-semibold text-[var(--navy)]">
+                            <p className="font-semibold text-[var(--white)]">
                               {factor.label}
                             </p>
                             <p className="text-[11px] text-[var(--muted)]">
@@ -874,9 +870,9 @@ export function ShouldIBuyHelper({
                           <span
                             className={`shrink-0 font-mono text-xs font-bold tabular-nums ${
                               factor.points > 0
-                                ? 'text-[var(--income)]'
+                                ? 'text-[var(--mint)]'
                                 : factor.points < 0
-                                  ? 'text-[var(--expense)]'
+                                  ? 'text-[var(--coral)]'
                                   : 'text-[var(--muted)]'
                             }`}
                           >
@@ -885,7 +881,7 @@ export function ShouldIBuyHelper({
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] pt-2.5 font-mono text-xs font-bold text-[var(--navy)] tabular-nums">
+                    <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5 font-mono text-xs font-bold text-[var(--white)] tabular-nums">
                       <span>
                         Total ({decisionResult.answerScore} answers{' '}
                         {decisionResult.dataAdjustment >= 0
@@ -917,7 +913,7 @@ export function ShouldIBuyHelper({
                       note: decisionResult.itemName,
                     })
                   }
-                  className="btn-primary-ledger inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold whitespace-nowrap"
+                  className="btn-primary-ctrl inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold whitespace-nowrap"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Record it as an expense</span>
@@ -938,11 +934,11 @@ export function ShouldIBuyHelper({
                       `Saved "${label}" (${formatINR(decisionResult.pricePaise, { compactWhole: true })}) to your 7-day Wishlist below.`
                     );
                   }}
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] bg-[var(--cream-surface)] px-4 py-2.5 text-xs font-bold text-[var(--navy)] transition-colors whitespace-nowrap ${
-                    savedThisRun ? 'cursor-default opacity-70' : 'hover:bg-[var(--navy)]/5'
+                  className={`btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold whitespace-nowrap ${
+                    savedThisRun ? 'cursor-default opacity-65' : ''
                   }`}
                 >
-                  <Bookmark className="h-3.5 w-3.5 text-[var(--blue)]" aria-hidden="true" />
+                  <Bookmark className="h-3.5 w-3.5 text-[var(--lime)]" aria-hidden="true" />
                   <span>{savedThisRun ? 'Saved to Wishlist' : 'Wait 7 days'}</span>
                 </button>
 
@@ -953,7 +949,7 @@ export function ShouldIBuyHelper({
                       `Skipped — kept ${formatINR(decisionResult.pricePaise, { compactWhole: true })} in your pocket balance.`
                     )
                   }
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--cream-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--navy)] transition-colors hover:border-[var(--navy)] whitespace-nowrap"
+                  className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-semibold whitespace-nowrap"
                 >
                   <span>Don&apos;t buy</span>
                 </button>
@@ -962,10 +958,10 @@ export function ShouldIBuyHelper({
               {savedToWishlistNotice && (
                 <p
                   role="status"
-                  className="flex items-start gap-2 rounded-lg border border-[var(--blue)]/40 bg-[var(--surface-tint-blue)] px-3.5 py-2.5 text-xs font-semibold text-[var(--navy)]"
+                  className="flex items-start gap-2 rounded-lg border border-[var(--lime)]/45 bg-[var(--surface-tint-lime)] px-3.5 py-2.5 text-xs font-semibold text-[var(--white)]"
                 >
                   <Bookmark
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--blue)]"
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--lime)]"
                     aria-hidden="true"
                   />
                   <span>{savedToWishlistNotice}</span>
@@ -977,10 +973,10 @@ export function ShouldIBuyHelper({
       </div>
 
       {/* 7-Day Cooling-Off Wishlist */}
-      <div className="mt-6 border-t border-[var(--line)] pt-5">
+      <div className="mt-6 border-t border-[var(--border)] pt-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 className="font-serif text-lg text-[var(--navy)]">
+            <h3 className="font-sans text-lg font-extrabold tracking-tight text-[var(--white)]">
               Wishlist (7-Day Pause)
             </h3>
             <p className="text-xs text-[var(--muted)]">
@@ -994,12 +990,12 @@ export function ShouldIBuyHelper({
         </div>
 
         {wishlist.length === 0 ? (
-          <p className="mt-3 rounded-lg border border-dashed border-[var(--line)] bg-[var(--cream)] px-4 py-3 text-xs text-[var(--muted)]">
+          <p className="mt-3 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-2)] px-4 py-3 text-xs text-[var(--muted)]">
             No items on hold yet. Choose &ldquo;Wait 7 days&rdquo; after any check
             to park an item here without spending a rupee.
           </p>
         ) : (
-          <ul className="mt-3 divide-y divide-[var(--line)] rounded-xl border border-[var(--line)] bg-[var(--cream)]">
+          <ul className="mt-3 divide-y divide-[var(--border)] rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
             {wishlist.map((item) => {
               const badge = getWishlistWaitBadge(todayISO, item.reconsiderDate);
               return (
@@ -1009,17 +1005,17 @@ export function ShouldIBuyHelper({
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="truncate text-sm font-bold text-[var(--navy)]">
+                      <p className="truncate text-sm font-bold text-[var(--white)]">
                         {item.itemName}
                       </p>
-                      <span className="font-mono text-xs font-bold text-[var(--blue)] tabular-nums">
+                      <span className="font-mono text-xs font-bold text-[var(--lime)] tabular-nums">
                         {formatINR(item.pricePaise, { compactWhole: true })}
                       </span>
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--muted)]">
                       <span
                         className={`inline-flex items-center gap-1 font-mono font-semibold tabular-nums ${
-                          badge.ready ? 'text-[var(--income)]' : 'text-[var(--amber)]'
+                          badge.ready ? 'text-[var(--mint)]' : 'text-[var(--amber)]'
                         }`}
                       >
                         <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -1034,7 +1030,7 @@ export function ShouldIBuyHelper({
                     <button
                       type="button"
                       onClick={() => handleReconsiderWishlist(item)}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] bg-[var(--cream-surface)] px-3.5 py-2 text-xs font-bold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+                      className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold whitespace-nowrap"
                     >
                       <span>Reconsider</span>
                     </button>
@@ -1042,7 +1038,7 @@ export function ShouldIBuyHelper({
                       type="button"
                       onClick={() => onRemoveWishlistItem(item.id)}
                       aria-label={`Remove ${item.itemName} from wishlist`}
-                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--cream-surface)] px-2.5 text-[var(--muted)] transition-colors hover:border-[var(--expense)] hover:bg-[var(--surface-tint-expense)] hover:text-[var(--expense)]"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 text-[var(--muted)] transition-colors hover:border-[var(--coral)] hover:bg-[var(--surface-tint-coral)] hover:text-[var(--coral)]"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>

@@ -21,15 +21,22 @@ export function GoalProgressRing({
 
   const strokeColor =
     state === 'completed'
-      ? 'var(--income)'
+      ? 'var(--mint)'
       : state === 'expired'
-        ? 'var(--expense)'
+        ? 'var(--coral)'
         : state === 'no_goal'
-          ? 'var(--line)'
-          : 'var(--blue)';
+          ? 'var(--surface-2)'
+          : 'var(--lime)';
 
   const hasMilestoneGlow = clamped >= 25 && state !== 'no_goal';
   const roundedPct = Math.round(clamped);
+
+  const glowColor =
+    state === 'completed'
+      ? 'var(--mint)'
+      : state === 'expired'
+        ? 'var(--coral)'
+        : 'var(--lime)';
 
   return (
     <div
@@ -37,8 +44,7 @@ export function GoalProgressRing({
       style={
         hasMilestoneGlow
           ? {
-              boxShadow:
-                '0 0 22px -2px color-mix(in srgb, var(--gold) 38%, transparent)',
+              boxShadow: `0 0 26px -4px color-mix(in srgb, ${glowColor} 40%, transparent)`,
             }
           : undefined
       }
@@ -55,16 +61,24 @@ export function GoalProgressRing({
           cy={center}
           r={radius}
           fill="none"
-          stroke="var(--line)"
+          stroke="var(--surface-2)"
           strokeWidth={strokeWidth}
+        />
+        <circle
+          cx={center}
+          cy={center}
+          r={radius + strokeWidth / 2}
+          fill="none"
+          stroke="var(--border)"
+          strokeWidth="1"
         />
         {hasMilestoneGlow && (
           <circle
             cx={center}
             cy={center}
-            r={radius + strokeWidth / 2 + 2}
+            r={radius + strokeWidth / 2 + 2.5}
             fill="none"
-            stroke="var(--gold)"
+            stroke={glowColor}
             strokeOpacity="0.45"
             strokeWidth="1.5"
           />
@@ -82,11 +96,15 @@ export function GoalProgressRing({
           transform={`rotate(-90 ${center} ${center})`}
           style={{
             transition: 'stroke-dashoffset 600ms cubic-bezier(0.16, 1, 0.3, 1)',
+            filter:
+              state !== 'no_goal' && clamped > 0
+                ? `drop-shadow(0 0 6px color-mix(in srgb, ${glowColor} 45%, transparent))`
+                : undefined,
           }}
         />
       </svg>
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="font-serif text-2xl font-normal text-[var(--navy)] tabular-nums">
+        <span className="font-sans text-2xl font-black tracking-tight text-[var(--white)] tabular-nums">
           {roundedPct}%
         </span>
         <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">

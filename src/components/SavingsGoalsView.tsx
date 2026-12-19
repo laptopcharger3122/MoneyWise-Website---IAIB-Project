@@ -197,12 +197,12 @@ export function SavingsGoalsView({
         {/* Goal Live Status & Milestones */}
         <section
           aria-label="Current savings goal status"
-          className="ledger-card flex flex-col justify-between rounded-xl rounded-tr-3xl p-5 sm:p-6 xl:col-span-6"
+          className="ctrl-card ctrl-card-notch flex flex-col justify-between rounded-2xl rounded-tr-sm p-5 sm:p-6 xl:col-span-6"
         >
           {goalCalc.state === 'no_goal' ? (
             <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
               <GoalProgressRing progressPct={0} state="no_goal" size={156} />
-              <h2 className="mt-5 font-serif text-2xl text-[var(--navy)]">
+              <h2 className="mt-5 font-sans text-2xl font-extrabold tracking-tight text-[var(--white)]">
                 Set your first savings target
               </h2>
               <p className="mt-2 max-w-sm text-sm leading-relaxed text-[var(--muted)]">
@@ -213,15 +213,15 @@ export function SavingsGoalsView({
             </div>
           ) : (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--line)] pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--blue)]">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--mint)]">
                     {GOAL_CATEGORY_OPTIONS.find(
                       (c) => c.id === goalCalc.goal?.category
                     )?.label ?? 'Savings'}{' '}
                     Goal
                   </p>
-                  <h2 className="mt-1 break-words font-serif text-2xl text-[var(--navy)]">
+                  <h2 className="mt-1 break-words font-sans text-2xl font-extrabold tracking-tight text-[var(--white)]">
                     {goalCalc.goal?.title}
                   </h2>
                 </div>
@@ -229,7 +229,7 @@ export function SavingsGoalsView({
                   type="button"
                   onClick={onRequestClearGoal}
                   aria-label="Remove savings goal"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] px-3.5 py-2 text-xs font-semibold text-[var(--navy)] transition-colors hover:border-[var(--expense)] hover:bg-[var(--surface-tint-expense)] hover:text-[var(--expense)] whitespace-nowrap"
+                  className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold hover:border-[var(--coral)] hover:bg-[var(--surface-tint-coral)] hover:text-[var(--coral)] whitespace-nowrap"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Clear goal</span>
@@ -249,7 +249,7 @@ export function SavingsGoalsView({
                     <dt className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                       Target
                     </dt>
-                    <dd className="mt-1 font-mono text-lg font-bold text-[var(--navy)] tabular-nums">
+                    <dd className="mt-1 font-mono text-lg font-bold text-[var(--white)] tabular-nums">
                       {formatINR(goalCalc.goal!.targetPaise)}
                     </dd>
                   </div>
@@ -260,8 +260,8 @@ export function SavingsGoalsView({
                     <dd
                       className={`mt-1 font-mono text-lg font-bold tabular-nums ${
                         balancePaise < 0
-                          ? 'text-[var(--expense)]'
-                          : 'text-[var(--income)]'
+                          ? 'text-[var(--coral)]'
+                          : 'text-[var(--mint)]'
                       }`}
                     >
                       {formatINR(balancePaise)}
@@ -271,7 +271,7 @@ export function SavingsGoalsView({
                     <dt className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                       Remaining
                     </dt>
-                    <dd className="mt-1 font-mono text-lg font-bold text-[var(--navy)] tabular-nums">
+                    <dd className="mt-1 font-mono text-lg font-bold text-[var(--white)] tabular-nums">
                       {formatINR(goalCalc.remainingPaise)}
                     </dd>
                   </div>
@@ -279,7 +279,7 @@ export function SavingsGoalsView({
                     <dt className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                       Days Left
                     </dt>
-                    <dd className="mt-1 font-mono text-lg font-bold text-[var(--navy)] tabular-nums">
+                    <dd className="mt-1 font-mono text-lg font-bold text-[var(--white)] tabular-nums">
                       {goalCalc.daysLeft < 0
                         ? `${Math.abs(goalCalc.daysLeft)}d overdue`
                         : goalCalc.daysLeft === 0
@@ -292,36 +292,41 @@ export function SavingsGoalsView({
 
               {/* Goal State Callout */}
               <div
-                className={`rounded-lg border p-4 text-[var(--navy)] ${
+                className={`rounded-xl border p-4 text-[var(--white)] ${
                   goalCalc.state === 'completed'
-                    ? 'border-[var(--income)] bg-[var(--surface-tint-income)]'
+                    ? 'border-[var(--emerald)]/60 bg-[var(--surface-tint-emerald)]'
                     : goalCalc.state === 'expired'
-                      ? 'border-[var(--expense)] bg-[var(--surface-tint-expense)]'
+                      ? 'border-[var(--coral)]/60 bg-[var(--surface-tint-coral)]'
                       : goalCalc.state === 'due_today'
-                        ? 'border-[var(--gold)] bg-[var(--surface-tint-gold)]'
-                        : 'border-[var(--navy)] bg-[var(--surface-tint-blue)]'
+                        ? 'border-[var(--amber)]/60 bg-[var(--surface-tint-amber)]'
+                        : 'border-[var(--mint)]/45 bg-[var(--surface-tint-mint)]'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-start gap-2.5">
                     {goalCalc.state === 'completed' ? (
                       <CheckCircle2
-                        className="mt-0.5 h-5 w-5 shrink-0 text-[var(--income)]"
+                        className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mint)]"
                         aria-hidden="true"
                       />
                     ) : goalCalc.state === 'expired' ? (
                       <AlertTriangle
-                        className="mt-0.5 h-5 w-5 shrink-0 text-[var(--expense)]"
+                        className="mt-0.5 h-5 w-5 shrink-0 text-[var(--coral)]"
+                        aria-hidden="true"
+                      />
+                    ) : goalCalc.state === 'due_today' ? (
+                      <Award
+                        className="mt-0.5 h-5 w-5 shrink-0 text-[var(--amber)]"
                         aria-hidden="true"
                       />
                     ) : (
                       <Award
-                        className="mt-0.5 h-5 w-5 shrink-0 text-[var(--blue)]"
+                        className="mt-0.5 h-5 w-5 shrink-0 text-[var(--lime)]"
                         aria-hidden="true"
                       />
                     )}
                     <div>
-                      <p className="text-sm font-semibold leading-relaxed">
+                      <p className="text-sm font-semibold leading-relaxed text-[var(--white)]">
                         {goalCalc.dailyCopy}
                       </p>
                       <p className="mt-0.5 font-mono text-xs text-[var(--muted)]">
@@ -334,7 +339,7 @@ export function SavingsGoalsView({
                     <button
                       type="button"
                       onClick={handleExtendGoal}
-                      className="btn-primary-ledger min-h-[44px] rounded-lg px-4 py-2 text-xs font-bold whitespace-nowrap"
+                      className="btn-primary-ctrl min-h-[44px] rounded-lg px-4 py-2 text-xs font-bold whitespace-nowrap"
                     >
                       Extend goal
                     </button>
@@ -342,7 +347,7 @@ export function SavingsGoalsView({
                 </div>
               </div>
 
-              {/* Gold Coin-Style Milestone Badges (25 / 50 / 75 / 100%) */}
+              {/* Electric Lime Milestone Badges (25 / 50 / 75 / 100%) */}
               <div>
                 <h3 className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                   Milestone Coins
@@ -353,15 +358,15 @@ export function SavingsGoalsView({
                       key={m.percent}
                       className={`flex flex-col items-center rounded-xl border p-3 text-center transition-colors ${
                         m.reached
-                          ? 'border-[var(--gold)] bg-[var(--surface-tint-gold)] text-[var(--navy)]'
-                          : 'border-[var(--line)] bg-[var(--cream)] text-[var(--muted)]'
+                          ? 'border-[var(--lime)]/55 bg-[var(--surface-tint-lime)] text-[var(--white)] shadow-[var(--glow-lime-soft)]'
+                          : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)]'
                       }`}
                     >
                       <div
                         className={`flex h-12 w-12 items-center justify-center rounded-full border-2 font-mono text-xs font-bold tabular-nums ${
                           m.reached
-                            ? 'border-[var(--navy)] bg-[var(--gold)] text-[var(--navy)] shadow-[inset_0_0_0_2px_var(--cream-surface)]'
-                            : 'border-dashed border-[var(--line)] bg-[var(--cream-surface)] text-[var(--muted)]'
+                            ? 'border-[var(--lime)] bg-[var(--lime)] text-[var(--bg)] shadow-[var(--glow-lime-soft)]'
+                            : 'border-dashed border-[var(--border-strong)] bg-[var(--bg)] text-[var(--muted)]'
                         }`}
                       >
                         {m.percent}%
@@ -380,10 +385,10 @@ export function SavingsGoalsView({
         {/* Set / Edit Goal Form */}
         <section
           aria-label="Configure savings goal"
-          className="ledger-card rounded-xl rounded-bl-3xl p-5 sm:p-6 xl:col-span-6"
+          className="ctrl-card rounded-2xl rounded-bl-sm p-5 sm:p-6 xl:col-span-6"
         >
-          <div className="mb-5 border-b border-[var(--line)] pb-3">
-            <h2 className="font-serif text-xl text-[var(--navy)]">
+          <div className="mb-5 border-b border-[var(--border)] pb-3">
+            <h2 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
               {goalCalc.goal ? 'Update Savings Goal' : 'Create Savings Goal'}
             </h2>
             <p className="text-xs text-[var(--muted)]">
@@ -409,8 +414,8 @@ export function SavingsGoalsView({
                       aria-pressed={selected}
                       className={`flex min-h-[48px] items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-xs font-bold transition-colors ${
                         selected
-                          ? 'border-[var(--blue)] bg-[var(--blue)] text-[var(--cream)]'
-                          : 'border-[var(--line)] bg-[var(--cream)] text-[var(--navy)] hover:border-[var(--navy)]'
+                          ? 'border-[var(--lime)] bg-[var(--lime)] text-[var(--bg)] shadow-[var(--glow-lime-soft)]'
+                          : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--white)] hover:border-[var(--border-strong)]'
                       }`}
                     >
                       <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -420,7 +425,7 @@ export function SavingsGoalsView({
                 })}
               </div>
               {errors.category && (
-                <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]">
+                <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]">
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{errors.category}</span>
                 </p>
@@ -461,14 +466,14 @@ export function SavingsGoalsView({
                 aria-describedby={
                   errors.title ? `${formId}-title-err` : undefined
                 }
-                className={`min-h-[44px] w-full rounded-lg border bg-[var(--cream)] px-3.5 py-2.5 text-sm text-[var(--navy)] placeholder:text-[var(--muted)]/65 focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream-surface)] focus:outline-none ${
-                  errors.title ? 'border-[var(--error-text)]' : 'border-[var(--line)]'
+                className={`ctrl-input min-h-[44px] w-full rounded-lg px-3.5 py-2.5 text-sm ${
+                  errors.title ? 'border-[var(--coral)]' : ''
                 }`}
               />
               {errors.title && (
                 <p
                   id={`${formId}-title-err`}
-                  className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]"
+                  className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]"
                 >
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{errors.title}</span>
@@ -513,17 +518,15 @@ export function SavingsGoalsView({
                     aria-describedby={
                       errors.targetAmount ? `${formId}-target-err` : undefined
                     }
-                    className={`min-h-[44px] w-full rounded-lg border bg-[var(--cream)] py-2.5 pr-3.5 pl-8 font-mono text-sm text-[var(--navy)] tabular-nums placeholder:text-[var(--muted)]/65 focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream-surface)] focus:outline-none ${
-                      errors.targetAmount
-                        ? 'border-[var(--error-text)]'
-                        : 'border-[var(--line)]'
+                    className={`ctrl-input min-h-[44px] w-full rounded-lg py-2.5 pr-3.5 pl-8 font-mono text-sm tabular-nums ${
+                      errors.targetAmount ? 'border-[var(--coral)]' : ''
                     }`}
                   />
                 </div>
                 {errors.targetAmount && (
                   <p
                     id={`${formId}-target-err`}
-                    className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]"
+                    className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]"
                   >
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>{errors.targetAmount}</span>
@@ -556,16 +559,14 @@ export function SavingsGoalsView({
                   aria-describedby={
                     errors.targetDate ? `${formId}-date-err` : undefined
                   }
-                  className={`min-h-[44px] w-full rounded-lg border bg-[var(--cream)] px-3.5 py-2.5 font-mono text-sm text-[var(--navy)] focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream-surface)] focus:outline-none ${
-                    errors.targetDate
-                      ? 'border-[var(--error-text)]'
-                      : 'border-[var(--line)]'
+                  className={`ctrl-input min-h-[44px] w-full rounded-lg px-3.5 py-2.5 font-mono text-sm ${
+                    errors.targetDate ? 'border-[var(--coral)]' : ''
                   }`}
                 />
                 {errors.targetDate && (
                   <p
                     id={`${formId}-date-err`}
-                    className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]"
+                    className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]"
                   >
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>{errors.targetDate}</span>
@@ -576,7 +577,7 @@ export function SavingsGoalsView({
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               {savedNotice ? (
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--income)]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--mint)]">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   <span>Savings goal saved</span>
                 </span>
@@ -586,7 +587,7 @@ export function SavingsGoalsView({
 
               <button
                 type="submit"
-                className="btn-primary-ledger min-h-[44px] rounded-lg px-6 py-2.5 text-sm font-bold whitespace-nowrap"
+                className="btn-primary-ctrl min-h-[44px] rounded-lg px-6 py-2.5 text-sm font-bold whitespace-nowrap"
               >
                 {goalCalc.goal ? 'Save Goal Changes' : 'Set Savings Goal'}
               </button>

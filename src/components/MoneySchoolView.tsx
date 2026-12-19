@@ -168,14 +168,14 @@ export function MoneySchoolView() {
       {/* Intro summary strip */}
       <section
         aria-label="Money School overview"
-        className="ledger-card rounded-xl p-5 sm:p-6"
+        className="ctrl-card rounded-2xl p-5 sm:p-6"
       >
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--blue)]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--mint)]">
               Financial Literacy Lab · Classes 9–12
             </p>
-            <h2 className="mt-1 font-serif text-2xl text-[var(--navy)]">
+            <h2 className="mt-1 font-sans text-2xl font-extrabold tracking-tight text-[var(--white)]">
               7 Practical Lessons &amp; 5-Question Quiz
             </h2>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
@@ -185,7 +185,7 @@ export function MoneySchoolView() {
           </div>
           <a
             href="#money-school-quiz"
-            className="btn-primary-ledger inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg px-5 py-2.5 text-xs font-bold whitespace-nowrap"
+            className="btn-primary-ctrl inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg px-5 py-2.5 text-xs font-bold whitespace-nowrap"
           >
             Jump to 5-Question Quiz
           </a>
@@ -195,36 +195,36 @@ export function MoneySchoolView() {
       {/* 7 Interactive Cards */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Card 1: Income vs Expenses */}
-        <article className="ledger-card flex flex-col justify-between rounded-xl rounded-tl-3xl p-5 sm:p-6">
+        <article className="ctrl-card flex flex-col justify-between rounded-2xl rounded-tl-sm p-5 sm:p-6">
           <div className="space-y-3">
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--lime)]">
               01. Income vs Expenses
             </p>
-            <h3 className="font-serif text-xl text-[var(--navy)]">
+            <h3 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
               Know What Comes In and Goes Out
             </h3>
-            <p className="text-sm leading-relaxed text-[var(--navy)]/85">
+            <p className="text-sm leading-relaxed text-[var(--white)]/80">
               Income is money you receive (allowance, gifts, prize money).
               Expenses are what you spend. You only build savings when Income
               stays higher than Expenses.
             </p>
-            <p className="rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--navy)]">
-              <strong className="font-mono text-[var(--blue)]">
+            <p className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--white)]">
+              <strong className="font-mono text-[var(--lime)]">
                 ₹ Example:
               </strong>{' '}
               ₹1,000 pocket money − ₹850 spent on books and snacks ={' '}
-              <strong className="font-mono text-[var(--income)]">₹150</strong>{' '}
+              <strong className="font-mono text-[var(--mint)]">₹150</strong>{' '}
               saved.
             </p>
           </div>
 
-          <div className="mt-5 border-t border-[var(--line)] pt-4">
+          <div className="mt-5 border-t border-[var(--border)] pt-4">
             <div className="mb-3 flex items-center justify-between gap-2">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                 Mini-Activity: Tag Money In vs Money Out
               </span>
               {cashflowCompleted && (
-                <span className="font-mono text-xs font-bold text-[var(--income)] tabular-nums">
+                <span className="font-mono text-xs font-bold text-[var(--mint)] tabular-nums">
                   {cashflowMatched}/{CASHFLOW_ITEMS.length} right
                 </span>
               )}
@@ -237,10 +237,10 @@ export function MoneySchoolView() {
                 return (
                   <div
                     key={item.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2"
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[var(--navy)]">
+                      <p className="text-xs font-semibold text-[var(--white)]">
                         {item.label}
                       </p>
                       <p className="font-mono text-[11px] text-[var(--muted)] tabular-nums">
@@ -249,8 +249,8 @@ export function MoneySchoolView() {
                           <span
                             className={`ml-2 font-bold ${
                               isRight
-                                ? 'text-[var(--income)]'
-                                : 'text-[var(--error-text)]'
+                                ? 'text-[var(--mint)]'
+                                : 'text-[var(--coral)]'
                             }`}
                           >
                             {isRight ? '· Correct' : '· Try again'}
@@ -268,9 +268,9 @@ export function MoneySchoolView() {
                         className={`min-h-[38px] rounded-md border px-2.5 text-xs font-bold transition-colors whitespace-nowrap ${
                           chosen === 'in'
                             ? item.correctType === 'in'
-                              ? 'border-[var(--income)] bg-[var(--surface-tint-income)] text-[var(--income)]'
-                              : 'border-[var(--expense)] bg-[var(--surface-tint-expense)] text-[var(--expense)]'
-                            : 'border-[var(--line)] bg-[var(--cream-surface)] text-[var(--navy)] hover:border-[var(--navy)]'
+                              ? 'border-[var(--emerald)] bg-[var(--surface-tint-emerald)] text-[var(--mint)]'
+                              : 'border-[var(--coral)] bg-[var(--surface-tint-coral)] text-[var(--coral)]'
+                            : 'border-[var(--border)] bg-[var(--bg)] text-[var(--white)] hover:border-[var(--border-strong)]'
                         }`}
                       >
                         Money In
@@ -287,9 +287,9 @@ export function MoneySchoolView() {
                         className={`min-h-[38px] rounded-md border px-2.5 text-xs font-bold transition-colors whitespace-nowrap ${
                           chosen === 'out'
                             ? item.correctType === 'out'
-                              ? 'border-[var(--income)] bg-[var(--surface-tint-income)] text-[var(--income)]'
-                              : 'border-[var(--expense)] bg-[var(--surface-tint-expense)] text-[var(--expense)]'
-                            : 'border-[var(--line)] bg-[var(--cream-surface)] text-[var(--navy)] hover:border-[var(--navy)]'
+                              ? 'border-[var(--emerald)] bg-[var(--surface-tint-emerald)] text-[var(--mint)]'
+                              : 'border-[var(--coral)] bg-[var(--surface-tint-coral)] text-[var(--coral)]'
+                            : 'border-[var(--border)] bg-[var(--bg)] text-[var(--white)] hover:border-[var(--border-strong)]'
                         }`}
                       >
                         Money Out
@@ -299,41 +299,41 @@ export function MoneySchoolView() {
                 );
               })}
             </div>
-            <p className="mt-3 font-mono text-xs text-[var(--navy)] tabular-nums">
+            <p className="mt-3 font-mono text-xs text-[var(--white)] tabular-nums">
               Correct net total: ₹800 + ₹500 − ₹220 − ₹140 ={' '}
-              <strong className="text-[var(--income)]">+₹940</strong>
+              <strong className="text-[var(--mint)]">+₹940</strong>
             </p>
           </div>
         </article>
 
         {/* Card 2: Needs vs Wants */}
-        <article className="ledger-card flex flex-col justify-between rounded-xl rounded-tr-3xl p-5 sm:p-6">
+        <article className="ctrl-card flex flex-col justify-between rounded-2xl rounded-tr-sm p-5 sm:p-6">
           <div className="space-y-3">
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--lime)]">
               02. Needs vs Wants
             </p>
-            <h3 className="font-serif text-xl text-[var(--navy)]">
+            <h3 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
               Cover Essentials Before Upgrades
             </h3>
-            <p className="text-sm leading-relaxed text-[var(--navy)]/85">
+            <p className="text-sm leading-relaxed text-[var(--white)]/80">
               Needs are essential for school, health, or daily travel. Wants are
               nice extras you can delay or trim without hurting your studies.
             </p>
-            <p className="rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--navy)]">
-              <strong className="font-mono text-[var(--blue)]">
+            <p className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--white)]">
+              <strong className="font-mono text-[var(--lime)]">
                 ₹ Example:
               </strong>{' '}
               ₹120 NCERT notebook is a Need; ₹180 impulse snack combo is a Want.
             </p>
           </div>
 
-          <div className="mt-5 border-t border-[var(--line)] pt-4">
+          <div className="mt-5 border-t border-[var(--border)] pt-4">
             <div className="mb-3 flex items-center justify-between gap-2">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                 Mini-Activity: Sort Needs vs Wants
               </span>
               {needWantCompleted && (
-                <span className="font-mono text-xs font-bold text-[var(--income)] tabular-nums">
+                <span className="font-mono text-xs font-bold text-[var(--mint)] tabular-nums">
                   {needWantMatched}/{NEED_WANT_ITEMS.length} right
                 </span>
               )}
@@ -346,10 +346,10 @@ export function MoneySchoolView() {
                 return (
                   <div
                     key={item.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2"
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[var(--navy)]">
+                      <p className="text-xs font-semibold text-[var(--white)]">
                         {item.label}
                       </p>
                       <p className="font-mono text-[11px] text-[var(--muted)] tabular-nums">
@@ -358,8 +358,8 @@ export function MoneySchoolView() {
                           <span
                             className={`ml-2 font-bold ${
                               isRight
-                                ? 'text-[var(--income)]'
-                                : 'text-[var(--error-text)]'
+                                ? 'text-[var(--mint)]'
+                                : 'text-[var(--coral)]'
                             }`}
                           >
                             {isRight ? '· Correct' : '· Try again'}
@@ -380,9 +380,9 @@ export function MoneySchoolView() {
                         className={`min-h-[38px] rounded-md border px-3 text-xs font-bold transition-colors whitespace-nowrap ${
                           chosen === 'need'
                             ? item.correctKind === 'need'
-                              ? 'border-[var(--income)] bg-[var(--surface-tint-income)] text-[var(--income)]'
-                              : 'border-[var(--expense)] bg-[var(--surface-tint-expense)] text-[var(--expense)]'
-                            : 'border-[var(--line)] bg-[var(--cream-surface)] text-[var(--navy)] hover:border-[var(--navy)]'
+                              ? 'border-[var(--emerald)] bg-[var(--surface-tint-emerald)] text-[var(--mint)]'
+                              : 'border-[var(--coral)] bg-[var(--surface-tint-coral)] text-[var(--coral)]'
+                            : 'border-[var(--border)] bg-[var(--bg)] text-[var(--white)] hover:border-[var(--border-strong)]'
                         }`}
                       >
                         Need
@@ -399,9 +399,9 @@ export function MoneySchoolView() {
                         className={`min-h-[38px] rounded-md border px-3 text-xs font-bold transition-colors whitespace-nowrap ${
                           chosen === 'want'
                             ? item.correctKind === 'want'
-                              ? 'border-[var(--income)] bg-[var(--surface-tint-income)] text-[var(--income)]'
-                              : 'border-[var(--expense)] bg-[var(--surface-tint-expense)] text-[var(--expense)]'
-                            : 'border-[var(--line)] bg-[var(--cream-surface)] text-[var(--navy)] hover:border-[var(--navy)]'
+                              ? 'border-[var(--emerald)] bg-[var(--surface-tint-emerald)] text-[var(--mint)]'
+                              : 'border-[var(--coral)] bg-[var(--surface-tint-coral)] text-[var(--coral)]'
+                            : 'border-[var(--border)] bg-[var(--bg)] text-[var(--white)] hover:border-[var(--border-strong)]'
                         }`}
                       >
                         Want
@@ -418,20 +418,20 @@ export function MoneySchoolView() {
         </article>
 
         {/* Card 3: Budgeting Basics (₹500 Budget-Split Slider) */}
-        <article className="ledger-card flex flex-col justify-between rounded-lg p-5 sm:p-6">
+        <article className="ctrl-card flex flex-col justify-between rounded-2xl p-5 sm:p-6">
           <div className="space-y-3">
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--lime)]">
               03. Budgeting Basics
             </p>
-            <h3 className="font-serif text-xl text-[var(--navy)]">
+            <h3 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
               The 50 / 30 / 20 Pocket-Money Rule
             </h3>
-            <p className="text-sm leading-relaxed text-[var(--navy)]/85">
+            <p className="text-sm leading-relaxed text-[var(--white)]/80">
               A budget gives every rupee a job before you spend it: roughly 50%
               for Needs, 30% for Wants, and at least 20% saved first.
             </p>
-            <p className="rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--navy)]">
-              <strong className="font-mono text-[var(--blue)]">
+            <p className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--white)]">
+              <strong className="font-mono text-[var(--lime)]">
                 ₹ Example:
               </strong>{' '}
               On ₹500 weekly pocket money, aim for ₹250 Needs, ₹150 Wants, and{' '}
@@ -439,7 +439,7 @@ export function MoneySchoolView() {
             </p>
           </div>
 
-          <div className="mt-5 space-y-4 border-t border-[var(--line)] pt-4">
+          <div className="mt-5 space-y-4 border-t border-[var(--border)] pt-4">
             <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               Mini-Activity: ₹500 Budget-Split Slider
             </span>
@@ -449,11 +449,11 @@ export function MoneySchoolView() {
                 <div className="mb-1 flex justify-between text-xs">
                   <label
                     htmlFor="budget-needs-slider"
-                    className="font-semibold text-[var(--navy)]"
+                    className="font-semibold text-[var(--white)]"
                   >
                     Needs ({Math.round((needsBudget / 500) * 100)}%)
                   </label>
-                  <span className="font-mono font-bold text-[var(--blue)] tabular-nums">
+                  <span className="font-mono font-bold text-[var(--lime)] tabular-nums">
                     ₹{needsBudget}
                   </span>
                 </div>
@@ -465,7 +465,7 @@ export function MoneySchoolView() {
                   step={10}
                   value={needsBudget}
                   onChange={(e) => handleNeedsSlider(Number(e.target.value))}
-                  className="h-2 w-full cursor-pointer accent-[var(--blue)]"
+                  className="h-2 w-full cursor-pointer accent-[var(--lime)]"
                 />
               </div>
 
@@ -473,11 +473,11 @@ export function MoneySchoolView() {
                 <div className="mb-1 flex justify-between text-xs">
                   <label
                     htmlFor="budget-wants-slider"
-                    className="font-semibold text-[var(--navy)]"
+                    className="font-semibold text-[var(--white)]"
                   >
                     Wants ({Math.round((wantsBudget / 500) * 100)}%)
                   </label>
-                  <span className="font-mono font-bold text-[var(--navy)] tabular-nums">
+                  <span className="font-mono font-bold text-[var(--mint)] tabular-nums">
                     ₹{wantsBudget}
                   </span>
                 </div>
@@ -489,19 +489,19 @@ export function MoneySchoolView() {
                   step={10}
                   value={wantsBudget}
                   onChange={(e) => handleWantsSlider(Number(e.target.value))}
-                  className="h-2 w-full cursor-pointer accent-[var(--navy)]"
+                  className="h-2 w-full cursor-pointer accent-[var(--mint)]"
                 />
               </div>
 
-              <div className="flex items-center justify-between rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2.5 text-xs">
-                <span className="font-semibold text-[var(--navy)]">
+              <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs">
+                <span className="font-semibold text-[var(--white)]">
                   Remaining Savings ({Math.round((savingsBudget / 500) * 100)}%)
                 </span>
                 <span
                   className={`font-mono text-sm font-bold tabular-nums ${
                     savingsBudget >= 100
-                      ? 'text-[var(--income)]'
-                      : 'text-[var(--expense)]'
+                      ? 'text-[var(--mint)]'
+                      : 'text-[var(--coral)]'
                   }`}
                 >
                   ₹{savingsBudget}
@@ -518,21 +518,21 @@ export function MoneySchoolView() {
         </article>
 
         {/* Card 4: Why Saving Regularly Matters */}
-        <article className="ledger-card flex flex-col justify-between rounded-lg p-5 sm:p-6">
+        <article className="ctrl-card flex flex-col justify-between rounded-2xl p-5 sm:p-6">
           <div className="space-y-3">
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--lime)]">
               04. Why Saving Regularly Matters
             </p>
-            <h3 className="font-serif text-xl text-[var(--navy)]">
+            <h3 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
               Small Daily Amounts Beat One-Off Luck
             </h3>
-            <p className="text-sm leading-relaxed text-[var(--navy)]/85">
+            <p className="text-sm leading-relaxed text-[var(--white)]/80">
               Setting aside a small fixed amount regularly builds a dependable
               safety cushion and removes pressure before exams, trips, or
               emergencies.
             </p>
-            <p className="rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--navy)]">
-              <strong className="font-mono text-[var(--blue)]">
+            <p className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--white)]">
+              <strong className="font-mono text-[var(--lime)]">
                 ₹ Example:
               </strong>{' '}
               Saving just ₹20/day for 30 days equals{' '}
@@ -541,7 +541,7 @@ export function MoneySchoolView() {
             </p>
           </div>
 
-          <div className="mt-5 space-y-4 border-t border-[var(--line)] pt-4">
+          <div className="mt-5 space-y-4 border-t border-[var(--border)] pt-4">
             <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               Mini-Activity: Daily Habit Multiplier
             </span>
@@ -550,11 +550,11 @@ export function MoneySchoolView() {
               <div className="mb-1 flex justify-between text-xs">
                 <label
                   htmlFor="daily-save-slider"
-                  className="font-semibold text-[var(--navy)]"
+                  className="font-semibold text-[var(--white)]"
                 >
                   Daily savings amount
                 </label>
-                <span className="font-mono font-bold text-[var(--blue)] tabular-nums">
+                <span className="font-mono font-bold text-[var(--lime)] tabular-nums">
                   ₹{dailySaveRupees}/day
                 </span>
               </div>
@@ -566,7 +566,7 @@ export function MoneySchoolView() {
                 step={5}
                 value={dailySaveRupees}
                 onChange={(e) => setDailySaveRupees(Number(e.target.value))}
-                className="h-2 w-full cursor-pointer accent-[var(--blue)]"
+                className="h-2 w-full cursor-pointer accent-[var(--lime)]"
               />
             </div>
 
@@ -583,8 +583,8 @@ export function MoneySchoolView() {
                   aria-pressed={saveDays === days}
                   className={`min-h-[38px] rounded-md border px-2 font-mono text-xs font-bold transition-colors whitespace-nowrap ${
                     saveDays === days
-                      ? 'border-[var(--blue)] bg-[var(--blue)] text-[var(--cream)]'
-                      : 'border-[var(--line)] bg-[var(--cream)] text-[var(--navy)]'
+                      ? 'border-[var(--lime)] bg-[var(--lime)] text-[var(--bg)] shadow-[var(--glow-lime-soft)]'
+                      : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--white)] hover:border-[var(--border-strong)]'
                   }`}
                 >
                   {days}d
@@ -592,11 +592,11 @@ export function MoneySchoolView() {
               ))}
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2.5 text-xs">
-              <span className="font-medium text-[var(--navy)]">
+            <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs">
+              <span className="font-medium text-[var(--white)]">
                 Total saved in {saveDays} days
               </span>
-              <span className="font-mono text-base font-bold text-[var(--income)] tabular-nums">
+              <span className="font-mono text-base font-bold text-[var(--mint)] tabular-nums">
                 ₹{accumulatedSavings.toLocaleString('en-IN')}
               </span>
             </div>
@@ -604,21 +604,21 @@ export function MoneySchoolView() {
         </article>
 
         {/* Card 5: Setting Realistic Goals */}
-        <article className="ledger-card flex flex-col justify-between rounded-xl rounded-bl-3xl p-5 sm:p-6">
+        <article className="ctrl-card flex flex-col justify-between rounded-2xl rounded-bl-sm p-5 sm:p-6">
           <div className="space-y-3">
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--lime)]">
               05. Setting Realistic Goals
             </p>
-            <h3 className="font-serif text-xl text-[var(--navy)]">
+            <h3 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
               Match Target Size With Your Timeline
             </h3>
-            <p className="text-sm leading-relaxed text-[var(--navy)]/85">
+            <p className="text-sm leading-relaxed text-[var(--white)]/80">
               A goal works when its daily requirement fits your real allowance.
               If the ₹/day figure is too high, extend the deadline instead of
               quitting.
             </p>
-            <p className="rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--navy)]">
-              <strong className="font-mono text-[var(--blue)]">
+            <p className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--white)]">
+              <strong className="font-mono text-[var(--lime)]">
                 ₹ Example:
               </strong>{' '}
               ₹3,000 sports kit in 60 days ={' '}
@@ -627,7 +627,7 @@ export function MoneySchoolView() {
             </p>
           </div>
 
-          <div className="mt-5 space-y-4 border-t border-[var(--line)] pt-4">
+          <div className="mt-5 space-y-4 border-t border-[var(--border)] pt-4">
             <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               Mini-Activity: Goal Timeline Feasibility
             </span>
@@ -645,8 +645,8 @@ export function MoneySchoolView() {
                   aria-pressed={simGoalRupees === amt}
                   className={`min-h-[38px] rounded-md border px-2 font-mono text-xs font-bold transition-colors whitespace-nowrap ${
                     simGoalRupees === amt
-                      ? 'border-[var(--blue)] bg-[var(--blue)] text-[var(--cream)]'
-                      : 'border-[var(--line)] bg-[var(--cream)] text-[var(--navy)]'
+                      ? 'border-[var(--lime)] bg-[var(--lime)] text-[var(--bg)] shadow-[var(--glow-lime-soft)]'
+                      : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--white)] hover:border-[var(--border-strong)]'
                   }`}
                 >
                   ₹{amt.toLocaleString('en-IN')}
@@ -658,11 +658,11 @@ export function MoneySchoolView() {
               <div className="mb-1 flex justify-between text-xs">
                 <label
                   htmlFor="goal-days-slider"
-                  className="font-semibold text-[var(--navy)]"
+                  className="font-semibold text-[var(--white)]"
                 >
                   Timeline
                 </label>
-                <span className="font-mono font-bold text-[var(--navy)] tabular-nums">
+                <span className="font-mono font-bold text-[var(--white)] tabular-nums">
                   {simGoalDays} days
                 </span>
               </div>
@@ -674,37 +674,37 @@ export function MoneySchoolView() {
                 step={5}
                 value={simGoalDays}
                 onChange={(e) => setSimGoalDays(Number(e.target.value))}
-                className="h-2 w-full cursor-pointer accent-[var(--blue)]"
+                className="h-2 w-full cursor-pointer accent-[var(--lime)]"
               />
             </div>
 
-            <div className="rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2.5 text-xs">
+            <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-[var(--muted)]">Required pace</span>
-                <span className="font-mono text-sm font-bold text-[var(--blue)] tabular-nums">
+                <span className="font-mono text-sm font-bold text-[var(--lime)] tabular-nums">
                   ₹{simDailyRequired}/day
                 </span>
               </div>
-              <p className="mt-1 text-[var(--navy)]">{simFeasibility}</p>
+              <p className="mt-1 text-[var(--white)]">{simFeasibility}</p>
             </div>
           </div>
         </article>
 
         {/* Card 6: Understanding Spending Habits */}
-        <article className="ledger-card flex flex-col justify-between rounded-xl rounded-br-3xl p-5 sm:p-6">
+        <article className="ctrl-card flex flex-col justify-between rounded-2xl rounded-br-sm p-5 sm:p-6">
           <div className="space-y-3">
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--lime)]">
               06. Understanding Spending Habits
             </p>
-            <h3 className="font-serif text-xl text-[var(--navy)]">
+            <h3 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
               Spot Small Daily Leaks Early
             </h3>
-            <p className="text-sm leading-relaxed text-[var(--navy)]/85">
+            <p className="text-sm leading-relaxed text-[var(--white)]/80">
               Big purchases are easy to remember, but repeated ₹30–₹70 daily
               buys quietly drain pocket money unless you track category totals.
             </p>
-            <p className="rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--navy)]">
-              <strong className="font-mono text-[var(--blue)]">
+            <p className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--white)]">
+              <strong className="font-mono text-[var(--lime)]">
                 ₹ Example:
               </strong>{' '}
               A ₹45 snack across 20 school days equals{' '}
@@ -712,7 +712,7 @@ export function MoneySchoolView() {
             </p>
           </div>
 
-          <div className="mt-5 space-y-4 border-t border-[var(--line)] pt-4">
+          <div className="mt-5 space-y-4 border-t border-[var(--border)] pt-4">
             <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               Mini-Activity: Daily Habit Leak Calculator
             </span>
@@ -730,8 +730,8 @@ export function MoneySchoolView() {
                   aria-pressed={habitCost === cost}
                   className={`min-h-[38px] rounded-md border px-2 font-mono text-xs font-bold transition-colors whitespace-nowrap ${
                     habitCost === cost
-                      ? 'border-[var(--expense)] bg-[var(--surface-tint-expense)] text-[var(--expense)]'
-                      : 'border-[var(--line)] bg-[var(--cream)] text-[var(--navy)]'
+                      ? 'border-[var(--coral)] bg-[var(--surface-tint-coral)] text-[var(--coral)]'
+                      : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--white)] hover:border-[var(--border-strong)]'
                   }`}
                 >
                   ₹{cost}/day
@@ -743,11 +743,11 @@ export function MoneySchoolView() {
               <div className="mb-1 flex justify-between text-xs">
                 <label
                   htmlFor="habit-days-slider"
-                  className="font-semibold text-[var(--navy)]"
+                  className="font-semibold text-[var(--white)]"
                 >
                   Days per month
                 </label>
-                <span className="font-mono font-bold text-[var(--navy)] tabular-nums">
+                <span className="font-mono font-bold text-[var(--white)] tabular-nums">
                   {habitDaysPerMonth} days
                 </span>
               </div>
@@ -759,20 +759,20 @@ export function MoneySchoolView() {
                 step={1}
                 value={habitDaysPerMonth}
                 onChange={(e) => setHabitDaysPerMonth(Number(e.target.value))}
-                className="h-2 w-full cursor-pointer accent-[var(--expense)]"
+                className="h-2 w-full cursor-pointer accent-[var(--coral)]"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3 rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2.5 text-xs">
+            <div className="grid grid-cols-2 gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs">
               <div>
                 <p className="text-[var(--muted)]">Monthly total</p>
-                <p className="mt-0.5 font-mono text-sm font-bold text-[var(--navy)] tabular-nums">
+                <p className="mt-0.5 font-mono text-sm font-bold text-[var(--white)] tabular-nums">
                   ₹{habitMonthly.toLocaleString('en-IN')}
                 </p>
               </div>
               <div>
                 <p className="text-[var(--muted)]">12-month impact</p>
-                <p className="mt-0.5 font-mono text-sm font-bold text-[var(--expense)] tabular-nums">
+                <p className="mt-0.5 font-mono text-sm font-bold text-[var(--coral)] tabular-nums">
                   ₹{habitAnnual.toLocaleString('en-IN')}
                 </p>
               </div>
@@ -781,22 +781,22 @@ export function MoneySchoolView() {
         </article>
 
         {/* Card 7: Smart Money Decisions */}
-        <article className="ledger-card flex flex-col justify-between rounded-xl p-5 sm:p-6 lg:col-span-2">
+        <article className="ctrl-card flex flex-col justify-between rounded-2xl p-5 sm:p-6 lg:col-span-2">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
             <div className="space-y-3 lg:col-span-6">
-              <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+              <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--lime)]">
                 07. Smart Money Decisions
               </p>
-              <h3 className="font-serif text-xl text-[var(--navy)]">
+              <h3 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
                 Use the 24-Hour Pause Rule
               </h3>
-              <p className="text-sm leading-relaxed text-[var(--navy)]/85">
+              <p className="text-sm leading-relaxed text-[var(--white)]/80">
                 Every rupee spent on an impulse buy delays a bigger goal. Wait
                 24 hours on unplanned Wants and check how many extra days of
                 saving it costs.
               </p>
-              <p className="rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--navy)]">
-                <strong className="font-mono text-[var(--blue)]">
+              <p className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs leading-relaxed text-[var(--white)]">
+                <strong className="font-mono text-[var(--lime)]">
                   ₹ Example:
                 </strong>{' '}
                 Skipping a ₹450 impulse hoodie keeps you 9 days closer to a
@@ -804,11 +804,11 @@ export function MoneySchoolView() {
               </p>
             </div>
 
-            <div className="space-y-3 rounded-lg border border-[var(--line)] bg-[var(--cream)] p-4 lg:col-span-6">
+            <div className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4 lg:col-span-6">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                 Mini-Activity: ₹1,400 saved toward ₹2,000 Badminton Racket
               </p>
-              <p className="text-xs leading-relaxed text-[var(--navy)]">
+              <p className="text-xs leading-relaxed text-[var(--white)]">
                 You spot a ₹450 hoodie flash deal today while saving ₹50/day.
                 Pick your move:
               </p>
@@ -819,8 +819,8 @@ export function MoneySchoolView() {
                   aria-pressed={smartChoice === 'impulse'}
                   className={`min-h-[44px] rounded-lg border px-3 py-2 text-xs font-bold transition-colors ${
                     smartChoice === 'impulse'
-                      ? 'border-[var(--expense)] bg-[var(--surface-tint-expense)] text-[var(--expense)]'
-                      : 'border-[var(--line)] bg-[var(--cream-surface)] text-[var(--navy)] hover:border-[var(--navy)]'
+                      ? 'border-[var(--coral)] bg-[var(--surface-tint-coral)] text-[var(--coral)]'
+                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--white)] hover:border-[var(--border-strong)]'
                   }`}
                 >
                   Buy ₹450 Hoodie Now
@@ -831,8 +831,8 @@ export function MoneySchoolView() {
                   aria-pressed={smartChoice === 'pause'}
                   className={`min-h-[44px] rounded-lg border px-3 py-2 text-xs font-bold transition-colors ${
                     smartChoice === 'pause'
-                      ? 'border-[var(--income)] bg-[var(--surface-tint-income)] text-[var(--income)]'
-                      : 'border-[var(--line)] bg-[var(--cream-surface)] text-[var(--navy)] hover:border-[var(--navy)]'
+                      ? 'border-[var(--emerald)] bg-[var(--surface-tint-emerald)] text-[var(--mint)]'
+                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--white)] hover:border-[var(--border-strong)]'
                   }`}
                 >
                   Wait 24 Hours &amp; Save
@@ -842,8 +842,8 @@ export function MoneySchoolView() {
                 <p
                   className={`text-xs font-medium leading-relaxed ${
                     smartChoice === 'pause'
-                      ? 'text-[var(--income)]'
-                      : 'text-[var(--error-text)]'
+                      ? 'text-[var(--mint)]'
+                      : 'text-[var(--coral)]'
                   }`}
                 >
                   {smartChoice === 'pause'
@@ -860,14 +860,14 @@ export function MoneySchoolView() {
       <section
         id="money-school-quiz"
         aria-label="5-question financial literacy quiz"
-        className="ledger-card rounded-xl p-5 sm:p-6"
+        className="ctrl-card rounded-2xl p-5 sm:p-6"
       >
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
           <div>
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--blue)]">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--mint)]">
               Quick Check
             </p>
-            <h2 className="mt-1 font-serif text-2xl text-[var(--navy)]">
+            <h2 className="mt-1 font-sans text-2xl font-extrabold tracking-tight text-[var(--white)]">
               5-Question Money Quiz
             </h2>
             <p className="mt-0.5 text-xs text-[var(--muted)]">
@@ -882,7 +882,7 @@ export function MoneySchoolView() {
               <button
                 type="button"
                 onClick={() => setQuizAnswers({})}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] px-3.5 py-2 text-xs font-bold text-[var(--navy)] hover:bg-[var(--navy)]/5 whitespace-nowrap"
+                className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold whitespace-nowrap"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Retake Quiz</span>
@@ -900,10 +900,10 @@ export function MoneySchoolView() {
             return (
               <div
                 key={q.id}
-                className="rounded-lg border border-[var(--line)] bg-[var(--cream)] p-4 sm:p-5"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4 sm:p-5"
               >
-                <p className="text-sm font-bold text-[var(--navy)]">
-                  <span className="mr-2 font-mono text-[var(--blue)]">
+                <p className="text-sm font-bold text-[var(--white)]">
+                  <span className="mr-2 font-mono text-[var(--lime)]">
                     Q{qIdx + 1}.
                   </span>
                   {q.prompt}
@@ -915,17 +915,17 @@ export function MoneySchoolView() {
                     const isRightOption = optIdx === q.correctIndex;
 
                     let btnClass =
-                      'border-[var(--line)] bg-[var(--cream-surface)] text-[var(--navy)] hover:border-[var(--navy)]';
+                      'border-[var(--border)] bg-[var(--bg)] text-[var(--white)] hover:border-[var(--lime)]/60';
                     if (isAnswered) {
                       if (isRightOption) {
                         btnClass =
-                          'border-[var(--income)] bg-[var(--surface-tint-income)] text-[var(--income)]';
+                          'border-[var(--emerald)] bg-[var(--surface-tint-emerald)] text-[var(--mint)]';
                       } else if (isPicked) {
                         btnClass =
-                          'border-[var(--expense)] bg-[var(--surface-tint-expense)] text-[var(--expense)]';
+                          'border-[var(--coral)] bg-[var(--surface-tint-coral)] text-[var(--coral)]';
                       } else {
                         btnClass =
-                          'border-[var(--line)] bg-[var(--cream-surface)]/70 text-[var(--muted)]';
+                          'border-[var(--border)] bg-[var(--bg)]/50 text-[var(--muted)]';
                       }
                     }
 
@@ -964,8 +964,8 @@ export function MoneySchoolView() {
                   <p
                     className={`mt-3 text-xs font-medium leading-relaxed ${
                       isCorrect
-                        ? 'text-[var(--income)]'
-                        : 'text-[var(--error-text)]'
+                        ? 'text-[var(--mint)]'
+                        : 'text-[var(--coral)]'
                     }`}
                   >
                     <strong>{isCorrect ? 'Correct:' : 'Incorrect:'}</strong>{' '}
@@ -979,19 +979,19 @@ export function MoneySchoolView() {
 
         {/* Final Score Card */}
         {quizCompleted && (
-          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-xl border border-[var(--gold)] bg-[var(--surface-tint-gold)] p-5 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-xl border border-[var(--lime)]/60 bg-[var(--surface-tint-lime)] p-5 shadow-[var(--glow-lime-soft)] sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[var(--navy)] bg-[var(--gold)] text-[var(--navy)]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[var(--lime)] bg-[var(--lime)] text-[var(--bg)]">
                 <Award className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--navy)]">
+                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--lime)]">
                   Final Score
                 </p>
-                <p className="mt-0.5 font-serif text-2xl text-[var(--navy)] tabular-nums">
+                <p className="mt-0.5 font-sans text-2xl font-black tracking-tight text-[var(--white)] tabular-nums">
                   You scored {quizScore} out of {QUIZ_QUESTIONS.length}
                 </p>
-                <p className="mt-1 text-xs text-[var(--navy)]/85">
+                <p className="mt-1 text-xs text-[var(--white)]/85">
                   {quizScore === 5
                     ? 'Full marks! You have mastered the core student money habits.'
                     : quizScore >= 3
@@ -1003,7 +1003,7 @@ export function MoneySchoolView() {
             <button
               type="button"
               onClick={() => setQuizAnswers({})}
-              className="btn-primary-ledger min-h-[44px] shrink-0 rounded-lg px-5 py-2.5 text-xs font-bold whitespace-nowrap"
+              className="btn-primary-ctrl min-h-[44px] shrink-0 rounded-lg px-5 py-2.5 text-xs font-bold whitespace-nowrap"
             >
               Retake Quiz
             </button>

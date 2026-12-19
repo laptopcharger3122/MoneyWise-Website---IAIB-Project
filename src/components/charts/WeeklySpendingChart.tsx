@@ -39,18 +39,18 @@ export function WeeklySpendingChart({ buckets }: WeeklySpendingChartProps) {
         </span>
 
         {/* Legend with text labels */}
-        <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--navy)]">
+        <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--white)]">
           <span className="inline-flex items-center gap-1.5">
             <span
               aria-hidden="true"
-              className="h-2.5 w-2.5 rounded-xs bg-[var(--blue)]"
+              className="h-2.5 w-2.5 rounded-xs bg-[var(--mint)]"
             />
             <span>Prior weeks</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span
               aria-hidden="true"
-              className="h-2.5 w-2.5 rounded-xs bg-[var(--gold)]"
+              className="h-2.5 w-2.5 rounded-xs bg-[var(--lime)]"
             />
             <span>Peak / Current</span>
           </span>
@@ -63,7 +63,7 @@ export function WeeklySpendingChart({ buckets }: WeeklySpendingChartProps) {
         role="img"
         aria-label="Weekly spending bar chart over the last 5 weeks"
       >
-        {/* Horizontal ledger gridlines + Y labels */}
+        {/* Horizontal control-room gridlines + Y labels */}
         {yTicks.map((ratio) => {
           const y = padTop + plotHeight - ratio * plotHeight;
           const tickVal = Math.round(chartCeiling * ratio);
@@ -74,8 +74,7 @@ export function WeeklySpendingChart({ buckets }: WeeklySpendingChartProps) {
                 y1={y}
                 x2={svgWidth - padRight}
                 y2={y}
-                stroke={ratio === 0 ? 'var(--navy)' : 'var(--line)'}
-                strokeOpacity={ratio === 0 ? 0.35 : 0.9}
+                stroke={ratio === 0 ? 'var(--border-strong)' : 'var(--border)'}
                 strokeDasharray={ratio === 0 ? undefined : '4 4'}
               />
               <text
@@ -84,7 +83,7 @@ export function WeeklySpendingChart({ buckets }: WeeklySpendingChartProps) {
                 textAnchor="end"
                 fill="var(--muted)"
                 fontSize="10"
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily="var(--font-mono)"
               >
                 {formatINR(tickVal, { compactWhole: true })}
               </text>
@@ -106,8 +105,8 @@ export function WeeklySpendingChart({ buckets }: WeeklySpendingChartProps) {
 
           const isHighest =
             hasAnySpending && bucket.spentPaise === maxPaise;
-          const isGoldHighlighted = bucket.isCurrentWeek || isHighest;
-          const fill = isGoldHighlighted ? 'var(--gold)' : 'var(--blue)';
+          const isHighlighted = bucket.isCurrentWeek || isHighest;
+          const fill = isHighlighted ? 'var(--lime)' : 'var(--mint)';
 
           const isHovered = hoveredIdx === idx;
 
@@ -138,11 +137,19 @@ export function WeeklySpendingChart({ buckets }: WeeklySpendingChartProps) {
                 width={barWidth}
                 height={barH}
                 rx="4"
-                fill={bucket.spentPaise > 0 ? fill : 'var(--line)'}
-                stroke={bucket.spentPaise > 0 ? 'var(--cream-surface)' : 'none'}
-                strokeWidth="1.5"
+                fill={bucket.spentPaise > 0 ? fill : 'var(--surface-2)'}
+                stroke={bucket.spentPaise > 0 ? 'var(--bg)' : 'var(--border)'}
+                strokeWidth="1"
                 opacity={
-                  hoveredIdx !== null && !isHovered ? 0.5 : 1
+                  hoveredIdx !== null && !isHovered ? 0.4 : 1
+                }
+                style={
+                  bucket.spentPaise > 0 && isHighlighted
+                    ? {
+                        filter:
+                          'drop-shadow(0 0 8px color-mix(in srgb, var(--lime) 40%, transparent))',
+                      }
+                    : undefined
                 }
                 className="animate-mw-bar-rise transition-opacity duration-150"
               />
@@ -156,10 +163,10 @@ export function WeeklySpendingChart({ buckets }: WeeklySpendingChartProps) {
                   x={x + barWidth / 2}
                   y={Math.max(y - 6, 12)}
                   textAnchor="middle"
-                  fill="var(--navy)"
+                  fill={isHighlighted ? 'var(--lime)' : 'var(--white)'}
                   fontSize="10"
                   fontWeight="700"
-                  fontFamily="JetBrains Mono, monospace"
+                  fontFamily="var(--font-mono)"
                 >
                   {formatINR(bucket.spentPaise, { compactWhole: true })}
                 </text>
@@ -169,10 +176,10 @@ export function WeeklySpendingChart({ buckets }: WeeklySpendingChartProps) {
                 x={x + barWidth / 2}
                 y={svgHeight - 10}
                 textAnchor="middle"
-                fill={bucket.isCurrentWeek ? 'var(--navy)' : 'var(--muted)'}
+                fill={bucket.isCurrentWeek ? 'var(--white)' : 'var(--muted)'}
                 fontSize="10.5"
                 fontWeight={bucket.isCurrentWeek ? '700' : '500'}
-                fontFamily="JetBrains Mono, monospace"
+                fontFamily="var(--font-mono)"
               >
                 {bucket.label}
               </text>

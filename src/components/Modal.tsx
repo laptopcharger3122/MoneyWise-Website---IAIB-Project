@@ -94,7 +94,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--navy)]/45 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--bg)]/80 p-0 backdrop-blur-xs sm:items-center sm:p-4"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
@@ -107,13 +107,13 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`animate-mw-modal-in relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-[var(--line)] bg-[var(--cream-surface)] text-[var(--navy)] shadow-[var(--shadow-warm)] sm:rounded-xl ${maxWidthClass}`}
+        className={`animate-mw-modal-in relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-[var(--border-strong)] bg-[var(--surface-2)] text-[var(--white)] shadow-[var(--shadow-card)] sm:rounded-xl ${maxWidthClass}`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] px-5 py-4 sm:px-6">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] px-5 py-4 sm:px-6">
           <div className="min-w-0">
             <h2
               id={titleId}
-              className="font-serif text-xl tracking-tight text-[var(--navy)]"
+              className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]"
             >
               {title}
             </h2>
@@ -125,7 +125,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--cream)] text-[var(--navy)] transition-colors hover:border-[var(--navy)]"
+            className="btn-secondary-ctrl flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg bg-[var(--surface)]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

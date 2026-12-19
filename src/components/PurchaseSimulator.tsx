@@ -111,12 +111,12 @@ export function PurchaseSimulator({
 
   const calloutClass =
     simulation?.tone === 'positive'
-      ? 'border-[var(--income)] bg-[var(--surface-tint-income)] text-[var(--navy)]'
+      ? 'border-[var(--emerald)]/60 bg-[var(--surface-tint-emerald)] text-[var(--white)]'
       : simulation?.tone === 'danger'
-        ? 'border-[var(--expense)] bg-[var(--surface-tint-expense)] text-[var(--navy)]'
+        ? 'border-[var(--coral)]/60 bg-[var(--surface-tint-coral)] text-[var(--white)]'
         : simulation?.tone === 'warning'
-          ? 'border-[var(--amber)] bg-[var(--surface-tint-amber)] text-[var(--navy)]'
-          : 'border-[var(--navy)] bg-[var(--surface-tint-blue)] text-[var(--navy)]';
+          ? 'border-[var(--amber)]/60 bg-[var(--surface-tint-amber)] text-[var(--white)]'
+          : 'border-[var(--mint)]/45 bg-[var(--surface-tint-mint)] text-[var(--white)]';
 
   const hasGoal = Boolean(goalCalc.goal);
 
@@ -125,14 +125,14 @@ export function PurchaseSimulator({
       ref={sectionRef}
       id="what-if-simulator"
       aria-label="What if I buy this purchase simulator"
-      className="ledger-card rounded-xl rounded-tl-3xl p-5 sm:p-6"
+      className="ctrl-card rounded-2xl rounded-tl-sm p-5 sm:p-6"
     >
-      <div className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[var(--line)] pb-4">
+      <div className="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
         <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--blue)]">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--mint)]">
             Purchase Impact Preview
           </p>
-          <h2 className="mt-1 font-serif text-2xl text-[var(--navy)]">
+          <h2 className="mt-1 font-sans text-2xl font-extrabold tracking-tight text-[var(--white)]">
             &ldquo;What if I buy this?&rdquo;
           </h2>
           <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
@@ -141,7 +141,7 @@ export function PurchaseSimulator({
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
-          <ShoppingBag className="h-3.5 w-3.5 text-[var(--blue)]" aria-hidden="true" />
+          <ShoppingBag className="h-3.5 w-3.5 text-[var(--lime)]" aria-hidden="true" />
           <span>Zero-Risk Preview</span>
         </span>
       </div>
@@ -164,7 +164,7 @@ export function PurchaseSimulator({
               <span
                 className={`font-mono text-[11px] tabular-nums ${
                   itemName.length > MAX_ITEM_NAME_LENGTH
-                    ? 'font-semibold text-[var(--error-text)]'
+                    ? 'font-semibold text-[var(--coral)]'
                     : 'text-[var(--muted)]'
                 }`}
               >
@@ -184,14 +184,14 @@ export function PurchaseSimulator({
               aria-describedby={
                 errors.itemName ? `${formId}-item-err` : undefined
               }
-              className={`min-h-[44px] w-full rounded-lg border bg-[var(--cream)] px-3.5 py-2.5 text-sm text-[var(--navy)] placeholder:text-[var(--muted)]/65 focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream-surface)] focus:outline-none ${
-                errors.itemName ? 'border-[var(--error-text)]' : 'border-[var(--line)]'
+              className={`ctrl-input min-h-[44px] w-full rounded-lg px-3.5 py-2.5 text-sm ${
+                errors.itemName ? 'border-[var(--coral)]' : ''
               }`}
             />
             {errors.itemName && (
               <p
                 id={`${formId}-item-err`}
-                className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]"
+                className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]"
               >
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{errors.itemName}</span>
@@ -226,15 +226,15 @@ export function PurchaseSimulator({
                 }}
                 aria-invalid={Boolean(errors.price)}
                 aria-describedby={errors.price ? `${formId}-price-err` : undefined}
-                className={`min-h-[44px] w-full rounded-lg border bg-[var(--cream)] py-2.5 pr-3.5 pl-8 font-mono text-sm text-[var(--navy)] tabular-nums placeholder:text-[var(--muted)]/65 focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream-surface)] focus:outline-none ${
-                  errors.price ? 'border-[var(--error-text)]' : 'border-[var(--line)]'
+                className={`ctrl-input min-h-[44px] w-full rounded-lg py-2.5 pr-3.5 pl-8 font-mono text-sm tabular-nums ${
+                  errors.price ? 'border-[var(--coral)]' : ''
                 }`}
               />
             </div>
             {errors.price && (
               <p
                 id={`${formId}-price-err`}
-                className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--error-text)]"
+                className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-[var(--coral)]"
               >
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{errors.price}</span>
@@ -246,7 +246,7 @@ export function PurchaseSimulator({
             <button
               type="button"
               onClick={handleRecordExpense}
-              className="btn-primary-ledger inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold whitespace-nowrap"
+              className="btn-primary-ctrl inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-bold whitespace-nowrap"
             >
               <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Record it as an expense</span>
@@ -254,7 +254,7 @@ export function PurchaseSimulator({
             <button
               type="button"
               onClick={handleDontBuy}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] bg-transparent px-4 py-2.5 text-xs font-semibold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+              className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-semibold whitespace-nowrap"
             >
               <span>Don&apos;t buy</span>
             </button>
@@ -263,7 +263,7 @@ export function PurchaseSimulator({
           {skippedNote && (
             <p
               role="status"
-              className="flex items-start gap-2 rounded-lg border border-[var(--income)]/40 bg-[var(--surface-tint-income)] px-3.5 py-2.5 text-xs font-semibold text-[var(--income)]"
+              className="flex items-start gap-2 rounded-lg border border-[var(--emerald)]/45 bg-[var(--surface-tint-emerald)] px-3.5 py-2.5 text-xs font-semibold text-[var(--mint)]"
             >
               <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{skippedNote}</span>
@@ -274,8 +274,8 @@ export function PurchaseSimulator({
         {/* Right Side-by-Side Comparison */}
         <div className="lg:col-span-7">
           {!simulation ? (
-            <div className="flex h-full min-h-[190px] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--line)] bg-[var(--cream)] px-5 py-8 text-center">
-              <p className="font-serif text-lg text-[var(--navy)]">
+            <div className="flex h-full min-h-[190px] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-2)] px-5 py-8 text-center">
+              <p className="font-sans text-lg font-bold text-[var(--white)]">
                 Enter an item price to see the trade-off
               </p>
               <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[var(--muted)]">
@@ -286,16 +286,16 @@ export function PurchaseSimulator({
           ) : (
             <div className="space-y-4">
               {/* Plain-word Outcome */}
-              <div className={`rounded-lg border p-4 ${calloutClass}`}>
+              <div className={`rounded-xl border p-4 ${calloutClass}`}>
                 <div className="flex items-start gap-2.5">
                   {simulation.tone === 'positive' ? (
                     <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[var(--income)]"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mint)]"
                       aria-hidden="true"
                     />
                   ) : simulation.tone === 'danger' ? (
                     <AlertTriangle
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[var(--expense)]"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[var(--coral)]"
                       aria-hidden="true"
                     />
                   ) : simulation.tone === 'warning' ? (
@@ -305,19 +305,19 @@ export function PurchaseSimulator({
                     />
                   ) : (
                     <ShoppingBag
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[var(--blue)]"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-[var(--mint)]"
                       aria-hidden="true"
                     />
                   )}
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-[var(--navy)]">
+                    <p className="text-sm font-bold text-[var(--white)]">
                       {simulation.headline}
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--navy)]/90 sm:text-sm">
+                    <p className="mt-1 text-xs leading-relaxed text-[var(--white)]/85 sm:text-sm">
                       {simulation.explanation}
                     </p>
                     {simulation.balanceWarning && hasGoal && (
-                      <p className="mt-1.5 text-xs font-bold text-[var(--expense)]">
+                      <p className="mt-1.5 text-xs font-bold text-[var(--coral)]">
                         {simulation.balanceWarning}
                       </p>
                     )}
@@ -326,30 +326,30 @@ export function PurchaseSimulator({
               </div>
 
               {/* Side-by-Side Comparison Grid ("Now" vs "After this purchase") */}
-              <div className="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--cream)]">
-                <div className="grid grid-cols-3 border-b border-[var(--line)] bg-[var(--cream-surface)] px-3 py-2.5 sm:px-4">
+              <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-2)]">
+                <div className="grid grid-cols-3 border-b border-[var(--border)] bg-[var(--bg)]/60 px-3 py-2.5 sm:px-4">
                   <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--muted)] sm:text-[11px]">
                     Metric
                   </span>
                   <span className="text-right font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--muted)] sm:text-[11px]">
                     Now
                   </span>
-                  <span className="text-right font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--blue)] sm:text-[11px]">
+                  <span className="text-right font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--lime)] sm:text-[11px]">
                     After Purchase
                   </span>
                 </div>
 
-                <div className="divide-y divide-[var(--line)] text-xs sm:text-sm">
+                <div className="divide-y divide-[var(--border)] text-xs sm:text-sm">
                   {/* Balance */}
                   <div className="grid grid-cols-3 items-center gap-2 px-3 py-3 sm:px-4">
-                    <span className="font-semibold text-[var(--navy)]">
+                    <span className="font-semibold text-[var(--white)]">
                       Balance
                     </span>
                     <span
                       className={`text-right font-mono font-bold tabular-nums ${
                         simulation.nowBalancePaise < 0
-                          ? 'text-[var(--expense)]'
-                          : 'text-[var(--income)]'
+                          ? 'text-[var(--coral)]'
+                          : 'text-[var(--mint)]'
                       }`}
                     >
                       {formatINR(simulation.nowBalancePaise)}
@@ -357,8 +357,8 @@ export function PurchaseSimulator({
                     <span
                       className={`text-right font-mono font-bold tabular-nums ${
                         simulation.afterBalancePaise < 0
-                          ? 'text-[var(--expense)]'
-                          : 'text-[var(--navy)]'
+                          ? 'text-[var(--coral)]'
+                          : 'text-[var(--white)]'
                       }`}
                     >
                       {formatINR(simulation.afterBalancePaise)}
@@ -367,15 +367,15 @@ export function PurchaseSimulator({
 
                   {/* Goal Progress % */}
                   <div className="grid grid-cols-3 items-center gap-2 px-3 py-3 sm:px-4">
-                    <span className="font-semibold text-[var(--navy)]">
+                    <span className="font-semibold text-[var(--white)]">
                       Goal Progress
                     </span>
-                    <span className="text-right font-mono font-bold text-[var(--navy)] tabular-nums">
+                    <span className="text-right font-mono font-bold text-[var(--white)] tabular-nums">
                       {hasGoal
                         ? `${Math.round(simulation.nowGoal.progressPct)}%`
                         : '—'}
                     </span>
-                    <span className="text-right font-mono font-bold text-[var(--navy)] tabular-nums">
+                    <span className="text-right font-mono font-bold text-[var(--white)] tabular-nums">
                       {hasGoal
                         ? `${Math.round(simulation.afterGoal.progressPct)}%`
                         : '—'}
@@ -384,17 +384,17 @@ export function PurchaseSimulator({
 
                   {/* Remaining Amount */}
                   <div className="grid grid-cols-3 items-center gap-2 px-3 py-3 sm:px-4">
-                    <span className="font-semibold text-[var(--navy)]">
+                    <span className="font-semibold text-[var(--white)]">
                       Remaining
                     </span>
-                    <span className="text-right font-mono font-bold text-[var(--navy)] tabular-nums">
+                    <span className="text-right font-mono font-bold text-[var(--white)] tabular-nums">
                       {hasGoal
                         ? formatINR(simulation.nowGoal.remainingPaise, {
                             compactWhole: true,
                           })
                         : '—'}
                     </span>
-                    <span className="text-right font-mono font-bold text-[var(--navy)] tabular-nums">
+                    <span className="text-right font-mono font-bold text-[var(--white)] tabular-nums">
                       {hasGoal
                         ? formatINR(simulation.afterGoal.remainingPaise, {
                             compactWhole: true,
@@ -405,10 +405,10 @@ export function PurchaseSimulator({
 
                   {/* Required ₹ per day */}
                   <div className="grid grid-cols-3 items-center gap-2 px-3 py-3 sm:px-4">
-                    <span className="font-semibold text-[var(--navy)]">
+                    <span className="font-semibold text-[var(--white)]">
                       Required / day
                     </span>
-                    <span className="text-right font-mono font-bold text-[var(--navy)] tabular-nums">
+                    <span className="text-right font-mono font-bold text-[var(--white)] tabular-nums">
                       {hasGoal
                         ? formatINR(simulation.nowGoal.requiredPerDayPaise, {
                             compactWhole: true,
@@ -420,8 +420,8 @@ export function PurchaseSimulator({
                         hasGoal &&
                         simulation.afterGoal.requiredPerDayPaise >
                           simulation.nowGoal.requiredPerDayPaise
-                          ? 'text-[var(--expense)]'
-                          : 'text-[var(--navy)]'
+                          ? 'text-[var(--coral)]'
+                          : 'text-[var(--white)]'
                       }`}
                     >
                       {hasGoal

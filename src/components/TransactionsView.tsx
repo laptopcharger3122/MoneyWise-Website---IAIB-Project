@@ -178,7 +178,7 @@ export function TransactionsView({
         <button
           type="button"
           onClick={handleMobileAddClick}
-          className="btn-primary-ledger inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold whitespace-nowrap"
+          className="btn-primary-ctrl inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold whitespace-nowrap"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>New Entry</span>
@@ -189,11 +189,11 @@ export function TransactionsView({
         {/* Desktop Inline Add / Edit Form */}
         <section
           aria-label={editingTx ? 'Edit transaction' : 'Add transaction'}
-          className="ledger-card hidden rounded-xl rounded-tl-3xl p-6 lg:sticky lg:top-6 lg:col-span-5 lg:block"
+          className="ctrl-card hidden rounded-2xl rounded-tl-sm p-6 lg:sticky lg:top-6 lg:col-span-5 lg:block"
         >
-          <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
+          <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
             <div>
-              <h2 className="font-serif text-xl text-[var(--navy)]">
+              <h2 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
                 {editingTx ? 'Edit Transaction' : 'Log Transaction'}
               </h2>
               <p className="text-xs text-[var(--muted)]">
@@ -206,7 +206,7 @@ export function TransactionsView({
               <button
                 type="button"
                 onClick={() => setEditingTx(null)}
-                className="min-h-[44px] rounded-lg border border-[var(--navy)] px-3 py-1.5 text-xs font-semibold text-[var(--navy)] hover:bg-[var(--navy)]/5"
+                className="btn-secondary-ctrl min-h-[44px] rounded-lg px-3 py-1.5 text-xs font-semibold"
               >
                 Cancel edit
               </button>
@@ -223,12 +223,12 @@ export function TransactionsView({
         {/* Ledger & Filters */}
         <section
           aria-label="Transaction history"
-          className="ledger-card rounded-lg p-4 sm:p-6 lg:col-span-7"
+          className="ctrl-card rounded-2xl p-4 sm:p-6 lg:col-span-7"
         >
-          <div className="space-y-4 border-b border-[var(--line)] pb-5">
+          <div className="space-y-4 border-b border-[var(--border)] pb-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="font-serif text-xl text-[var(--navy)]">
+                <h2 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
                   Transaction Ledger
                 </h2>
                 <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)] tabular-nums">
@@ -241,7 +241,7 @@ export function TransactionsView({
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] px-3.5 py-2 text-xs font-semibold text-[var(--navy)] hover:bg-[var(--navy)]/5 whitespace-nowrap"
+                  className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Reset filters</span>
@@ -265,7 +265,7 @@ export function TransactionsView({
                   placeholder="Search notes or categories..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="min-h-[44px] w-full rounded-lg border border-[var(--line)] bg-[var(--cream)] py-2.5 pr-3.5 pl-10 text-sm text-[var(--navy)] placeholder:text-[var(--muted)]/70 focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream-surface)] focus:outline-none"
+                  className="ctrl-input min-h-[44px] w-full rounded-lg py-2.5 pr-3.5 pl-10 text-sm"
                 />
               </div>
             </div>
@@ -273,7 +273,7 @@ export function TransactionsView({
             {/* Filter controls row */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div
-                className="grid grid-cols-3 gap-1 rounded-lg border border-[var(--line)] bg-[var(--cream)] p-1"
+                className="grid grid-cols-3 gap-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-1"
                 role="group"
                 aria-label="Filter by transaction type"
               >
@@ -289,10 +289,10 @@ export function TransactionsView({
                     type="button"
                     onClick={() => setTypeFilter(item.id)}
                     aria-pressed={typeFilter === item.id}
-                    className={`min-h-[38px] rounded-md px-2 text-xs font-bold transition-colors whitespace-nowrap ${
+                    className={`min-h-[38px] rounded-lg px-2 text-xs font-bold transition-colors whitespace-nowrap ${
                       typeFilter === item.id
-                        ? 'bg-[var(--blue)] text-[var(--cream)]'
-                        : 'text-[var(--muted)] hover:text-[var(--navy)]'
+                        ? 'bg-[var(--lime)] text-[var(--bg)] shadow-[var(--glow-lime-soft)]'
+                        : 'text-[var(--muted)] hover:text-[var(--white)]'
                     }`}
                   >
                     {item.label}
@@ -308,16 +308,19 @@ export function TransactionsView({
                   id="tx-category-filter"
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="min-h-[44px] w-full rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3 py-2 text-xs font-semibold text-[var(--navy)] focus:ring-2 focus:ring-[var(--blue)] focus:ring-offset-2 focus:ring-offset-[var(--cream-surface)] focus:outline-none"
+                  className="ctrl-input min-h-[44px] w-full rounded-lg px-3 py-2 text-xs font-semibold"
                 >
-                  <option value="all" className="bg-[var(--cream-surface)]">
+                  <option
+                    value="all"
+                    className="bg-[var(--surface-2)] text-[var(--white)]"
+                  >
                     All Categories
                   </option>
                   {allCategories.map((cat) => (
                     <option
                       key={cat}
                       value={cat}
-                      className="bg-[var(--cream-surface)]"
+                      className="bg-[var(--surface-2)] text-[var(--white)]"
                     >
                       {cat}
                     </option>
@@ -348,8 +351,8 @@ export function TransactionsView({
                     aria-pressed={datePreset === preset.id}
                     className={`min-h-[38px] rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                       datePreset === preset.id
-                        ? 'border-[var(--blue)] bg-[var(--surface-tint-blue)] text-[var(--blue)]'
-                        : 'border-[var(--line)] bg-[var(--cream)] text-[var(--muted)] hover:text-[var(--navy)]'
+                        ? 'border-[var(--lime)] bg-[var(--surface-tint-lime)] text-[var(--lime)]'
+                        : 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--muted)] hover:border-[var(--border-strong)] hover:text-[var(--white)]'
                     }`}
                   >
                     {preset.label}
@@ -372,7 +375,7 @@ export function TransactionsView({
                       value={customFrom}
                       max={todayISO}
                       onChange={(e) => setCustomFrom(e.target.value)}
-                      className="min-h-[44px] w-full rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3 py-2 font-mono text-xs text-[var(--navy)]"
+                      className="ctrl-input min-h-[44px] w-full rounded-lg px-3 py-2 font-mono text-xs"
                     />
                   </div>
                   <div>
@@ -388,7 +391,7 @@ export function TransactionsView({
                       value={customTo}
                       max={todayISO}
                       onChange={(e) => setCustomTo(e.target.value)}
-                      className="min-h-[44px] w-full rounded-lg border border-[var(--line)] bg-[var(--cream)] px-3 py-2 font-mono text-xs text-[var(--navy)]"
+                      className="ctrl-input min-h-[44px] w-full rounded-lg px-3 py-2 font-mono text-xs"
                     />
                   </div>
                 </div>
@@ -408,14 +411,14 @@ export function TransactionsView({
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="mt-3 min-h-[44px] rounded-lg border border-[var(--navy)] px-4 py-2 text-xs font-bold text-[var(--navy)] hover:bg-[var(--navy)]/5"
+                  className="btn-secondary-ctrl mt-3 min-h-[44px] rounded-lg px-4 py-2 text-xs font-bold"
                 >
                   Clear filters
                 </button>
               )}
             </div>
           ) : (
-            <ul className="divide-y divide-[var(--line)]">
+            <ul className="divide-y divide-[var(--border)]">
               {filteredTransactions.map((tx) => {
                 const isIncome = tx.type === 'in';
                 const isEditingThis = editingTx?.id === tx.id;
@@ -424,7 +427,7 @@ export function TransactionsView({
                     key={tx.id}
                     className={`flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center ${
                       isEditingThis
-                        ? '-mx-2 rounded-lg bg-[var(--surface-tint-blue)] px-2'
+                        ? '-mx-2 rounded-xl bg-[var(--surface-tint-lime)] px-2 ring-1 ring-[var(--lime)]/40'
                         : ''
                     }`}
                   >
@@ -432,8 +435,8 @@ export function TransactionsView({
                       <div
                         className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
                           isIncome
-                            ? 'border-[var(--income)]/40 bg-[var(--surface-tint-income)] text-[var(--income)]'
-                            : 'border-[var(--expense)]/40 bg-[var(--surface-tint-expense)] text-[var(--expense)]'
+                            ? 'border-[var(--emerald)]/45 bg-[var(--surface-tint-emerald)] text-[var(--mint)]'
+                            : 'border-[var(--coral)]/45 bg-[var(--surface-tint-coral)] text-[var(--coral)]'
                         }`}
                         title={isIncome ? 'Money In' : 'Money Out'}
                       >
@@ -445,7 +448,7 @@ export function TransactionsView({
                       </div>
 
                       <div className="min-w-0">
-                        <p className="break-words text-sm font-semibold text-[var(--navy)]">
+                        <p className="break-words text-sm font-semibold text-[var(--white)]">
                           {tx.note || tx.category}
                         </p>
                         <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[var(--muted)]">
@@ -464,8 +467,8 @@ export function TransactionsView({
                       <p
                         className={`font-mono text-sm font-bold tabular-nums sm:text-base ${
                           isIncome
-                            ? 'text-[var(--income)]'
-                            : 'text-[var(--expense)]'
+                            ? 'text-[var(--mint)]'
+                            : 'text-[var(--coral)]'
                         }`}
                       >
                         {isIncome
@@ -478,7 +481,7 @@ export function TransactionsView({
                           type="button"
                           onClick={() => handleEditClick(tx)}
                           aria-label={`Edit ${tx.category} transaction from ${formatShortDate(tx.date)}`}
-                          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-transparent text-[var(--muted)] transition-colors hover:border-[var(--blue)]/35 hover:bg-[var(--surface-tint-blue)] hover:text-[var(--blue)]"
+                          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-transparent text-[var(--muted)] transition-colors hover:border-[var(--lime)]/40 hover:bg-[var(--surface-tint-lime)] hover:text-[var(--lime)]"
                         >
                           <Pencil className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -486,7 +489,7 @@ export function TransactionsView({
                           type="button"
                           onClick={() => onRequestDelete(tx)}
                           aria-label={`Delete ${tx.category} transaction from ${formatShortDate(tx.date)}`}
-                          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-transparent text-[var(--muted)] transition-colors hover:border-[var(--expense)]/40 hover:bg-[var(--surface-tint-expense)] hover:text-[var(--expense)]"
+                          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-transparent text-[var(--muted)] transition-colors hover:border-[var(--coral)]/45 hover:bg-[var(--surface-tint-coral)] hover:text-[var(--coral)]"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>

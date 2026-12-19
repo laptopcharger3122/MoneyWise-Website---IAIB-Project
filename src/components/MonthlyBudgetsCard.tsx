@@ -15,14 +15,14 @@ export function MonthlyBudgetsCard({
   return (
     <section
       aria-label="Monthly category budgets"
-      className="ledger-card rounded-xl p-5 sm:p-6"
+      className="ctrl-card rounded-2xl p-5 sm:p-6"
     >
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
         <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--blue)]">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--mint)]">
             {monthLabel} Limits
           </p>
-          <h2 className="mt-0.5 font-serif text-xl text-[var(--navy)]">
+          <h2 className="mt-0.5 font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
             Monthly Category Budgets
           </h2>
           <p className="text-xs text-[var(--muted)]">
@@ -33,7 +33,7 @@ export function MonthlyBudgetsCard({
         <button
           type="button"
           onClick={onConfigureBudgets}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--navy)] px-4 py-2 text-xs font-bold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+          className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold whitespace-nowrap"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{items.length > 0 ? 'Edit budgets' : 'Set budgets'}</span>
@@ -41,7 +41,7 @@ export function MonthlyBudgetsCard({
       </div>
 
       {items.length === 0 ? (
-        <div className="flex flex-col items-start justify-between gap-3 rounded-lg border border-dashed border-[var(--line)] bg-[var(--cream)] px-4 py-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-2)] px-4 py-4 sm:flex-row sm:items-center">
           <p className="text-xs leading-relaxed text-[var(--muted)] sm:text-sm">
             No monthly limits set yet. Set optional ₹ caps per category in
             Settings to track how close you are to each limit this month.
@@ -49,7 +49,7 @@ export function MonthlyBudgetsCard({
           <button
             type="button"
             onClick={onConfigureBudgets}
-            className="btn-primary-ledger min-h-[44px] shrink-0 rounded-lg px-4 py-2 text-xs font-bold whitespace-nowrap"
+            className="btn-primary-ctrl min-h-[44px] shrink-0 rounded-lg px-4 py-2 text-xs font-bold whitespace-nowrap"
           >
             Set category budgets
           </button>
@@ -59,25 +59,25 @@ export function MonthlyBudgetsCard({
           {items.map((item) => {
             const barClass =
               item.tone === 'danger'
-                ? 'bg-[var(--expense)]'
+                ? 'bg-[var(--coral)]'
                 : item.tone === 'warning'
                   ? 'bg-[var(--amber)]'
-                  : 'bg-[var(--blue)]';
+                  : 'bg-[var(--lime)]';
 
             const statusBadgeClass =
               item.tone === 'danger'
-                ? 'border-[var(--expense)]/45 bg-[var(--surface-tint-expense)] text-[var(--expense)]'
+                ? 'border-[var(--coral)]/45 bg-[var(--surface-tint-coral)] text-[var(--coral)]'
                 : item.tone === 'warning'
                   ? 'border-[var(--amber)]/45 bg-[var(--surface-tint-amber)] text-[var(--amber)]'
-                  : 'border-[var(--blue)]/35 bg-[var(--surface-tint-blue)] text-[var(--blue)]';
+                  : 'border-[var(--lime)]/40 bg-[var(--surface-tint-lime)] text-[var(--lime)]';
 
             return (
               <div
                 key={item.category}
-                className="rounded-lg border border-[var(--line)] bg-[var(--cream)] p-4"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-bold text-[var(--navy)]">
+                  <h3 className="text-sm font-bold text-[var(--white)]">
                     {item.category}
                   </h3>
                   <span
@@ -93,7 +93,7 @@ export function MonthlyBudgetsCard({
                 </div>
 
                 <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                  <p className="font-mono font-bold text-[var(--navy)] tabular-nums">
+                  <p className="font-mono font-bold text-[var(--white)] tabular-nums">
                     {formatINR(item.spentPaise, { compactWhole: true })} of{' '}
                     {formatINR(item.limitPaise, { compactWhole: true })}
                   </p>
@@ -108,7 +108,7 @@ export function MonthlyBudgetsCard({
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={Math.min(item.percent, 100)}
-                  className="mt-2 h-2.5 w-full overflow-hidden rounded-full border border-[var(--line)] bg-[var(--cream-surface)]"
+                  className="mt-2 h-2.5 w-full overflow-hidden rounded-full border border-[var(--border)] bg-[var(--bg)]"
                 >
                   <div
                     className={`h-full rounded-full transition-all duration-300 ${barClass}`}

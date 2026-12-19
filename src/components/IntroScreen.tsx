@@ -842,24 +842,25 @@ export function IntroScreen({
         role="dialog"
         aria-modal="true"
         aria-label="MoneyWise intro"
-        className="ledger-page-bg fixed inset-0 z-50 flex h-[100svh] flex-col justify-between overflow-hidden px-5 py-6 text-[var(--navy)] sm:px-10 sm:py-8"
+        className="ctrl-page-bg fixed inset-0 z-50 flex h-[100svh] flex-col justify-between overflow-hidden px-5 py-6 text-[var(--white)] sm:px-10 sm:py-8"
       >
+        <div aria-hidden="true" className="ctrl-ambient-layer" />
         <p className="sr-only" aria-live="polite">
           Loading MoneyWise
         </p>
 
-        <div className="flex justify-end">
+        <div className="relative z-10 flex justify-end">
           <button
             ref={skipBtnRef}
             type="button"
             onClick={handleSkip}
-            className="min-h-[44px] rounded-lg border border-[var(--navy)] bg-[var(--cream-surface)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--navy)] whitespace-nowrap"
+            className="btn-secondary-ctrl min-h-[44px] rounded-lg bg-[var(--surface-2)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider whitespace-nowrap"
           >
             Skip
           </button>
         </div>
 
-        <div className="my-auto flex flex-col items-center gap-5 text-center">
+        <div className="relative z-10 my-auto flex flex-col items-center gap-5 text-center">
           <svg
             aria-hidden="true"
             viewBox="0 0 240 240"
@@ -867,13 +868,13 @@ export function IntroScreen({
           >
             <defs>
               <g id="mw-coin-reduced">
-                <circle cx="120" cy="120" r="112" fill="var(--gold)" />
+                <circle cx="120" cy="120" r="112" fill="var(--lime)" />
                 <circle
                   cx="120"
                   cy="120"
                   r="109"
                   fill="none"
-                  stroke="var(--cream)"
+                  stroke="var(--white)"
                   strokeOpacity="0.4"
                   strokeWidth="1.5"
                 />
@@ -884,20 +885,20 @@ export function IntroScreen({
                     y1="10"
                     x2="120"
                     y2="19"
-                    stroke="var(--navy)"
-                    strokeOpacity="0.45"
+                    stroke="var(--bg)"
+                    strokeOpacity="0.55"
                     strokeWidth="2"
                     transform={`rotate(${deg} 120 120)`}
                   />
                 ))}
-                <circle cx="120" cy="120" r="94" fill="var(--navy)" />
+                <circle cx="120" cy="120" r="94" fill="var(--bg)" />
                 <circle
                   cx="120"
                   cy="120"
                   r="84"
                   fill="none"
-                  stroke="var(--blue-light)"
-                  strokeOpacity="0.55"
+                  stroke="var(--mint)"
+                  strokeOpacity="0.6"
                   strokeWidth="1.5"
                   strokeDasharray="3 4"
                 />
@@ -906,13 +907,13 @@ export function IntroScreen({
                   cy="120"
                   r="78"
                   fill="none"
-                  stroke="var(--gold)"
+                  stroke="var(--lime)"
                   strokeWidth="1.5"
                 />
                 <path
                   d="M90 80 H152 M90 102 H152 M116 80 C138 80 144 96 138 112 C133 125 116 130 96 130 L144 174"
                   fill="none"
-                  stroke="var(--gold)"
+                  stroke="var(--lime)"
                   strokeWidth="11"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -925,13 +926,13 @@ export function IntroScreen({
           <div className="space-y-3">
             <h1
               aria-label="MoneyWise"
-              className="font-serif leading-none tracking-tight text-[var(--navy)] whitespace-nowrap"
+              className="font-sans font-black leading-none tracking-tight text-[var(--white)] whitespace-nowrap"
               style={{ fontSize: 'clamp(2.9rem, 13.5vw, 6.5rem)' }}
             >
               MoneyWise
             </h1>
-            <div className="mx-auto h-1 w-40 bg-[var(--gold)]" />
-            <p className="font-serif text-xl italic text-[var(--navy)] sm:text-2xl">
+            <div className="mx-auto h-1 w-40 rounded-full bg-[var(--lime)] shadow-[var(--glow-lime)]" />
+            <p className="text-xl font-semibold text-[var(--white)] sm:text-2xl">
               Make Every Rupee Count.
             </p>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)]">
@@ -943,7 +944,7 @@ export function IntroScreen({
             type="button"
             data-reduced-enter="true"
             onClick={handleSkip}
-            className="btn-primary-ledger mt-2 min-h-[48px] rounded-lg px-7 py-3 text-sm font-bold whitespace-nowrap"
+            className="btn-primary-ctrl mt-2 min-h-[48px] rounded-lg px-7 py-3 text-sm font-extrabold whitespace-nowrap"
           >
             Enter Your Dashboard
           </button>
@@ -966,12 +967,14 @@ export function IntroScreen({
         Loading MoneyWise
       </p>
 
-      {/* Fading cream ledger backdrop */}
+      {/* Fading midnight control-room backdrop */}
       <div
         ref={backdropRef}
         aria-hidden="true"
-        className="ledger-page-bg absolute inset-0"
-      />
+        className="ctrl-page-bg absolute inset-0"
+      >
+        <div className="ctrl-ambient-layer" />
+      </div>
 
       {/* Skip Button (first focusable element in dialog) */}
       {mode === 'full' && (
@@ -980,7 +983,7 @@ export function IntroScreen({
             ref={skipBtnRef}
             type="button"
             onClick={handleSkip}
-            className="min-h-[44px] rounded-lg border border-[var(--navy)] bg-[var(--cream-surface)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--navy)] shadow-[var(--shadow-warm)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+            className="btn-secondary-ctrl min-h-[44px] rounded-lg bg-[var(--surface-2)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider whitespace-nowrap"
           >
             Skip
           </button>
@@ -1012,15 +1015,15 @@ export function IntroScreen({
                 <defs>
                   {/* Single coin vector definition reused by intact coin and all 10 shards */}
                   <g id="mw-coin-artwork">
-                    {/* Outer gold rim */}
-                    <circle cx="120" cy="120" r="112" fill="var(--gold)" />
+                    {/* Outer lime rim */}
+                    <circle cx="120" cy="120" r="112" fill="var(--lime)" />
                     <circle
                       cx="120"
                       cy="120"
                       r="109"
                       fill="none"
-                      stroke="var(--cream)"
-                      strokeOpacity="0.45"
+                      stroke="var(--white)"
+                      strokeOpacity="0.4"
                       strokeWidth="1.5"
                     />
 
@@ -1032,23 +1035,23 @@ export function IntroScreen({
                         y1="10"
                         x2="120"
                         y2="19"
-                        stroke="var(--navy)"
-                        strokeOpacity="0.42"
+                        stroke="var(--bg)"
+                        strokeOpacity="0.55"
                         strokeWidth="2"
                         transform={`rotate(${deg} 120 120)`}
                       />
                     ))}
 
-                    {/* Navy coin face */}
-                    <circle cx="120" cy="120" r="94" fill="var(--navy)" />
+                    {/* Midnight coin face */}
+                    <circle cx="120" cy="120" r="94" fill="var(--bg)" />
 
-                    {/* Blue & gold concentric banknote details */}
+                    {/* Mint & lime concentric control-room rings */}
                     <circle
                       cx="120"
                       cy="120"
                       r="85"
                       fill="none"
-                      stroke="var(--blue)"
+                      stroke="var(--surface-2)"
                       strokeWidth="4"
                     />
                     <circle
@@ -1056,8 +1059,8 @@ export function IntroScreen({
                       cy="120"
                       r="81"
                       fill="none"
-                      stroke="var(--blue-light)"
-                      strokeOpacity="0.6"
+                      stroke="var(--mint)"
+                      strokeOpacity="0.65"
                       strokeWidth="1.5"
                       strokeDasharray="3 4"
                     />
@@ -1066,17 +1069,17 @@ export function IntroScreen({
                       cy="120"
                       r="74"
                       fill="none"
-                      stroke="var(--gold)"
+                      stroke="var(--lime)"
                       strokeOpacity="0.85"
                       strokeWidth="1.5"
                     />
 
-                    {/* Embossed ₹ symbol (shadow + gold body + subtle cream highlight) */}
+                    {/* Embossed ₹ symbol (emerald shadow + lime body + white highlight) */}
                     <path
                       d="M90 80 H152 M90 102 H152 M116 80 C138 80 144 96 138 112 C133 125 116 130 96 130 L144 174"
                       transform="translate(2, 2.5)"
                       fill="none"
-                      stroke="var(--blue)"
+                      stroke="var(--emerald)"
                       strokeOpacity="0.6"
                       strokeWidth="11"
                       strokeLinecap="round"
@@ -1085,7 +1088,7 @@ export function IntroScreen({
                     <path
                       d="M90 80 H152 M90 102 H152 M116 80 C138 80 144 96 138 112 C133 125 116 130 96 130 L144 174"
                       fill="none"
-                      stroke="var(--gold)"
+                      stroke="var(--lime)"
                       strokeWidth="11"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -1094,7 +1097,7 @@ export function IntroScreen({
                       d="M90 80 H152 M90 102 H152 M116 80 C138 80 144 96 138 112 C133 125 116 130 96 130 L144 174"
                       transform="translate(-1, -1)"
                       fill="none"
-                      stroke="var(--cream)"
+                      stroke="var(--white)"
                       strokeOpacity="0.35"
                       strokeWidth="2.5"
                       strokeLinecap="round"
@@ -1110,14 +1113,14 @@ export function IntroScreen({
                   ))}
                 </defs>
 
-                {/* Expanding glow ring on pulse */}
+                {/* Expanding lime glow ring on pulse */}
                 <circle
                   ref={glowRingRef}
                   cx="120"
                   cy="120"
                   r="112"
                   fill="none"
-                  stroke="var(--gold)"
+                  stroke="var(--lime)"
                   strokeWidth="4"
                   style={{ opacity: 0, transformOrigin: '120px 120px' }}
                 />
@@ -1127,14 +1130,14 @@ export function IntroScreen({
                   <use href="#mw-coin-artwork" />
                 </g>
 
-                {/* Gold crack lines along fracture seams */}
+                {/* Lime crack lines along fracture seams */}
                 <g ref={cracksGroupRef} style={{ opacity: 0 }}>
                   {CRACK_PATHS.map((d, idx) => (
                     <path
                       key={idx}
                       d={d}
                       fill="none"
-                      stroke="var(--gold)"
+                      stroke="var(--lime)"
                       strokeWidth="2.6"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -1165,7 +1168,7 @@ export function IntroScreen({
               showCounter ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            <span className="font-mono text-sm font-bold text-[var(--navy)] tabular-nums">
+            <span className="font-mono text-sm font-bold text-[var(--lime)] tabular-nums">
               {percentText}%
             </span>
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--muted)]">
@@ -1186,12 +1189,13 @@ export function IntroScreen({
             <h1
               ref={wordmarkNavyRef}
               aria-label="MoneyWise"
-              className="font-serif leading-none tracking-tight text-[var(--navy)] whitespace-nowrap"
+              className="font-sans font-black leading-none tracking-tight text-[var(--white)] whitespace-nowrap"
               style={{
                 fontSize:
                   mode === 'returning'
                     ? 'clamp(2.4rem, 11vw, 5rem)'
                     : 'clamp(2.6rem, 13.8vw, 10.5rem)',
+                textShadow: '0 0 36px rgba(198, 255, 61, 0.16)',
               }}
             >
               {LETTERS.map((char, idx) => (
@@ -1209,12 +1213,12 @@ export function IntroScreen({
               ))}
             </h1>
 
-            {/* Cream duplicate stacked identically for smooth crossfade onto navy logo target */}
+            {/* Warm-white duplicate stacked identically for smooth crossfade onto sidebar/header logo target */}
             {mode === 'full' && (
               <span
                 ref={wordmarkCreamRef}
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 font-serif leading-none tracking-tight text-[var(--cream)] whitespace-nowrap"
+                className="pointer-events-none absolute inset-0 font-sans font-black leading-none tracking-tight text-[var(--white)] whitespace-nowrap"
                 style={{
                   opacity: 0,
                   fontSize: 'clamp(2.6rem, 13.8vw, 10.5rem)',
@@ -1224,11 +1228,11 @@ export function IntroScreen({
               </span>
             )}
 
-            {/* Full-wordmark gold underline (positioned outside flow so FLIP rect matches tight text box) */}
+            {/* Full-wordmark glowing lime underline (positioned outside flow so FLIP rect matches tight text box) */}
             <div
               ref={underlineRef}
               aria-hidden="true"
-              className="absolute top-full right-0 left-0 mt-2 h-[3px] bg-[var(--gold)] sm:h-1"
+              className="absolute top-full right-0 left-0 mt-2 h-[3px] rounded-full bg-[var(--lime)] shadow-[var(--glow-lime)] sm:h-1"
               style={
                 mode === 'full'
                   ? { transform: 'scaleX(0)', transformOrigin: 'center' }
@@ -1244,7 +1248,7 @@ export function IntroScreen({
               className="mt-5 max-w-xl space-y-2 px-2"
               style={{ opacity: 0 }}
             >
-              <p className="font-serif text-lg italic text-[var(--navy)] sm:text-2xl">
+              <p className="text-lg font-semibold text-[var(--white)] sm:text-2xl">
                 Make Every Rupee Count.
               </p>
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)] sm:text-xs">

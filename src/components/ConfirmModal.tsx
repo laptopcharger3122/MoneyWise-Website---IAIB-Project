@@ -22,17 +22,17 @@ export function ConfirmModal({
 }: ConfirmModalProps) {
   const confirmButtonClass =
     tone === 'danger'
-      ? 'bg-[var(--expense)] text-[var(--cream)] hover:opacity-95'
+      ? 'bg-[var(--coral)] text-[var(--bg)] hover:opacity-90'
       : tone === 'warning'
-        ? 'bg-[var(--navy)] text-[var(--cream)] hover:opacity-95'
-        : 'btn-primary-ledger';
+        ? 'bg-[var(--amber)] text-[var(--bg)] hover:opacity-90'
+        : 'btn-primary-ctrl';
 
   const iconWrapClass =
     tone === 'danger'
-      ? 'border-[var(--expense)]/35 bg-[var(--surface-tint-expense)] text-[var(--expense)]'
+      ? 'border-[var(--coral)]/40 bg-[var(--surface-tint-coral)] text-[var(--coral)]'
       : tone === 'warning'
-        ? 'border-[var(--gold)] bg-[var(--surface-tint-gold)] text-[var(--navy)]'
-        : 'border-[var(--blue)]/35 bg-[var(--surface-tint-blue)] text-[var(--blue)]';
+        ? 'border-[var(--amber)]/40 bg-[var(--surface-tint-amber)] text-[var(--amber)]'
+        : 'border-[var(--lime)]/40 bg-[var(--surface-tint-lime)] text-[var(--lime)]';
 
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidthClass="max-w-md">
@@ -43,7 +43,7 @@ export function ConfirmModal({
           >
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </div>
-          <p className="text-sm leading-relaxed text-[var(--navy)]">
+          <p className="text-sm leading-relaxed text-[var(--white)]/90">
             {description}
           </p>
         </div>
@@ -52,7 +52,7 @@ export function ConfirmModal({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] rounded-lg border border-[var(--navy)] bg-transparent px-5 py-2.5 text-sm font-semibold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+            className="btn-secondary-ctrl min-h-[44px] rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap"
           >
             Cancel
           </button>
@@ -62,7 +62,7 @@ export function ConfirmModal({
               onConfirm();
               onClose();
             }}
-            className={`min-h-[44px] rounded-lg px-5 py-2.5 text-sm font-bold transition-all whitespace-nowrap ${confirmButtonClass}`}
+            className={`min-h-[44px] rounded-lg px-5 py-2.5 text-sm font-extrabold transition-all whitespace-nowrap ${confirmButtonClass}`}
           >
             {confirmLabel}
           </button>

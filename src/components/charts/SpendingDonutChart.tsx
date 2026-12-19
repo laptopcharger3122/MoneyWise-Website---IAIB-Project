@@ -26,17 +26,25 @@ export function SpendingDonutChart({
             cy="90"
             r="64"
             fill="none"
-            stroke="var(--line)"
+            stroke="var(--surface-2)"
             strokeWidth="20"
+          />
+          <circle
+            cx="90"
+            cy="90"
+            r="74"
+            fill="none"
+            stroke="var(--border)"
+            strokeWidth="1"
           />
           <text
             x="90"
             y="86"
             textAnchor="middle"
-            fill="var(--navy)"
+            fill="var(--white)"
             fontSize="14"
             fontWeight="700"
-            fontFamily="JetBrains Mono, monospace"
+            fontFamily="var(--font-mono)"
           >
             ₹0.00
           </text>
@@ -46,19 +54,19 @@ export function SpendingDonutChart({
             textAnchor="middle"
             fill="var(--muted)"
             fontSize="10"
-            fontFamily="JetBrains Mono, monospace"
+            fontFamily="var(--font-mono)"
           >
             NO EXPENSES
           </text>
         </svg>
-        <p className="mt-3 text-sm font-medium text-[var(--navy)]">
+        <p className="mt-3 text-sm font-semibold text-[var(--white)]">
           No spending recorded yet
         </p>
         {onAddExpense && (
           <button
             type="button"
             onClick={onAddExpense}
-            className="btn-primary-ledger mt-3 min-h-[44px] rounded-lg px-4 py-2 text-xs font-bold whitespace-nowrap"
+            className="btn-primary-ctrl mt-3 min-h-[44px] rounded-lg px-4 py-2 text-xs font-bold whitespace-nowrap"
           >
             Log first expense
           </button>
@@ -105,14 +113,13 @@ export function SpendingDonutChart({
             cy="90"
             r={radius}
             fill="none"
-            stroke="var(--line)"
-            strokeOpacity="0.45"
+            stroke="var(--surface-2)"
             strokeWidth="22"
           />
           <g transform="rotate(-90 90 90)">
             {segments.map((seg) => {
-              const isDimmed =
-                activeIndex !== null && activeIndex !== seg.idx;
+              const isActive = activeIndex === seg.idx;
+              const isDimmed = activeIndex !== null && !isActive;
               return (
                 <circle
                   key={seg.category}
@@ -121,12 +128,20 @@ export function SpendingDonutChart({
                   r={radius}
                   fill="none"
                   stroke={seg.color}
-                  strokeWidth={activeIndex === seg.idx ? 25 : 21}
+                  strokeWidth={isActive ? 25 : 21}
                   strokeDasharray={seg.dashArray}
                   strokeDashoffset={seg.dashOffset}
                   strokeLinecap="butt"
-                  opacity={isDimmed ? 0.35 : 1}
-                  className="cursor-pointer transition-all duration-150"
+                  opacity={isDimmed ? 0.3 : 1}
+                  className="cursor-pointer transition-all duration-150 focus:outline-none"
+                  style={
+                    isActive
+                      ? {
+                          filter:
+                            'drop-shadow(0 0 8px color-mix(in srgb, var(--lime) 45%, transparent))',
+                        }
+                      : undefined
+                  }
                   tabIndex={0}
                   role="button"
                   aria-label={`${seg.category}: ${seg.percentage}%, ${formatINR(seg.amountPaise)}`}
@@ -144,7 +159,7 @@ export function SpendingDonutChart({
           <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
             {activeItem ? `${activeItem.percentage}% share` : 'Total Spent'}
           </span>
-          <span className="mt-0.5 font-serif text-base font-normal text-[var(--navy)] tabular-nums">
+          <span className="mt-0.5 font-sans text-base font-black tracking-tight text-[var(--white)] tabular-nums">
             {formatINR(
               activeItem
                 ? activeItem.amountPaise
@@ -153,7 +168,7 @@ export function SpendingDonutChart({
             )}
           </span>
           {activeItem && (
-            <span className="mt-0.5 max-w-[96px] truncate text-[11px] font-semibold text-[var(--blue)]">
+            <span className="mt-0.5 max-w-[96px] truncate text-[11px] font-bold text-[var(--lime)]">
               {activeItem.category}
             </span>
           )}
@@ -170,25 +185,25 @@ export function SpendingDonutChart({
               onMouseLeave={() => setActiveIndex(null)}
               onFocus={() => setActiveIndex(idx)}
               onBlur={() => setActiveIndex(null)}
-              className={`flex w-full items-center justify-between gap-3 rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
+              className={`flex min-h-[38px] w-full items-center justify-between gap-3 rounded-lg border px-2.5 py-1.5 text-left transition-colors ${
                 activeIndex === idx
-                  ? 'border-[var(--blue)] bg-[var(--surface-tint-blue)]'
-                  : 'border-transparent hover:bg-[var(--cream)]'
+                  ? 'border-[var(--lime)] bg-[var(--surface-tint-lime)] shadow-[var(--glow-lime-soft)]'
+                  : 'border-transparent hover:border-[var(--border)] hover:bg-[var(--surface-2)]'
               }`}
             >
               <span className="flex min-w-0 items-center gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="h-3 w-3 shrink-0 rounded-xs border border-[var(--navy)]/20"
+                  className="h-3 w-3 shrink-0 rounded-xs border border-[var(--border-strong)]"
                   style={{ backgroundColor: item.color }}
                 />
-                <span className="truncate text-xs font-semibold text-[var(--navy)] sm:text-sm">
+                <span className="truncate text-xs font-semibold text-[var(--white)] sm:text-sm">
                   {item.category}
                 </span>
               </span>
               <span className="flex shrink-0 items-center gap-3 font-mono text-xs tabular-nums">
                 <span className="text-[var(--muted)]">{item.percentage}%</span>
-                <span className="font-bold text-[var(--navy)]">
+                <span className="font-bold text-[var(--white)]">
                   {formatINR(item.amountPaise, { compactWhole: true })}
                 </span>
               </span>

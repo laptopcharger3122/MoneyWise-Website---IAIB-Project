@@ -72,38 +72,70 @@ export function OverviewView({
 
   return (
     <div className="space-y-6">
-      {/* Row 1: Banknote Hero Balance + Goal Ring */}
+      {/* Row 1: Control Room Hero Balance + Goal Ring */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        {/* Hero Balance Module (Navy banknote panel with gold inner border & guilloche pattern) */}
+        {/* Hero Balance Module */}
         <section
           aria-label="Current balance summary"
-          className="banknote-hero banknote-guilloche relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-7 xl:col-span-7"
+          className="ctrl-hero ctrl-hero-grid relative flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-7 xl:col-span-7"
         >
-          {/* Thin gold inner banknote frame */}
+          {/* Thin lime inner frame */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-2.5 rounded-xl border border-[var(--gold)]/45"
+            className="pointer-events-none absolute inset-2.5 rounded-xl border border-[var(--lime)]/20"
           />
+
+          {/* Subtle decorative glowing lime sparkline / arc indicator (non-metric) */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 260 110"
+            className="pointer-events-none absolute right-2 top-8 h-24 w-48 opacity-45 sm:right-5 sm:h-28 sm:w-64 sm:opacity-60"
+          >
+            <defs>
+              <linearGradient id="mw-hero-arc-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="var(--mint)" stopOpacity="0.1" />
+                <stop offset="60%" stopColor="var(--lime)" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="var(--lime)" stopOpacity="0.95" />
+              </linearGradient>
+              <linearGradient id="mw-hero-area-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="var(--lime)" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="var(--lime)" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M10 92 Q 70 86, 110 62 T 215 28 L 248 16 L 248 104 L 10 104 Z"
+              fill="url(#mw-hero-area-grad)"
+            />
+            <path
+              d="M10 92 Q 70 86, 110 62 T 215 28 L 248 16"
+              fill="none"
+              stroke="url(#mw-hero-arc-grad)"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            <circle cx="248" cy="16" r="4" fill="var(--lime)" />
+            <circle cx="248" cy="16" r="9" fill="var(--lime)" fillOpacity="0.22" />
+          </svg>
 
           <div className="relative z-10 px-1 pt-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--blue-light)]">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--mint)]">
                 Net Pocket Balance
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--cream)]/75 tabular-nums">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)] tabular-nums">
                 {summary.transactionCount} entries logged
               </span>
             </div>
 
             <div className="mt-4">
-              <p className="font-serif text-[clamp(2.1rem,7.5vw,3.9rem)] leading-tight font-normal tracking-tight text-[var(--cream)]">
+              <p className="ctrl-hero-numeral font-sans text-[clamp(2.1rem,7.5vw,4.1rem)] leading-[1.08] font-black tracking-tight text-[var(--white)]">
                 <AnimatedRupeeCounter valuePaise={summary.balancePaise} />
               </p>
 
               {summary.isNegative && (
-                <div className="mt-3 flex items-start gap-2.5 rounded-lg border border-[var(--expense)] bg-[var(--cream-surface)] px-3.5 py-2.5 text-xs font-medium text-[var(--error-text)]">
+                <div className="mt-3 flex items-start gap-2.5 rounded-lg border border-[var(--coral)]/60 bg-[var(--surface-tint-coral)] px-3.5 py-2.5 text-xs font-medium text-[var(--coral)]">
                   <AlertTriangle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--expense)]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--coral)]"
                     aria-hidden="true"
                   />
                   <span className="leading-relaxed">
@@ -119,24 +151,24 @@ export function OverviewView({
             </div>
           </div>
 
-          {/* High-contrast cream-surface banknote summary strip */}
-          <div className="relative z-10 mt-7 grid grid-cols-1 gap-3 rounded-lg border border-[var(--gold)]/50 bg-[var(--cream-surface)] p-4 text-[var(--navy)] sm:grid-cols-2 sm:gap-5">
+          {/* High-contrast surface-2 summary strip */}
+          <div className="relative z-10 mt-7 grid grid-cols-1 gap-3 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-2)]/95 p-4 text-[var(--white)] sm:grid-cols-2 sm:gap-5">
             <div className="flex items-center justify-between gap-3 sm:block">
-              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--income)]">
+              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--mint)]">
                 <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Total Money In</span>
               </div>
-              <p className="mt-1 font-mono text-lg font-bold text-[var(--income)] tabular-nums sm:text-xl">
+              <p className="mt-1 font-mono text-lg font-bold text-[var(--mint)] tabular-nums sm:text-xl">
                 +{formatINR(summary.totalInPaise)}
               </p>
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-[var(--line)] pt-3 sm:block sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
-              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--expense)]">
+            <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3 sm:block sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
+              <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--coral)]">
                 <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Total Money Out</span>
               </div>
-              <p className="mt-1 font-mono text-lg font-bold text-[var(--expense)] tabular-nums sm:text-xl">
+              <p className="mt-1 font-mono text-lg font-bold text-[var(--coral)] tabular-nums sm:text-xl">
                 −{formatINR(summary.totalOutPaise)}
               </p>
             </div>
@@ -146,12 +178,12 @@ export function OverviewView({
         {/* Goal Progress Ring Card */}
         <section
           aria-label="Savings goal progress"
-          className="ledger-card flex flex-col justify-between rounded-xl rounded-tr-3xl p-5 sm:p-6 xl:col-span-5"
+          className="ctrl-card ctrl-card-notch flex flex-col justify-between rounded-2xl rounded-tr-sm p-5 sm:p-6 xl:col-span-5"
         >
           {goalCalc.state === 'no_goal' ? (
             <div className="flex h-full flex-col items-center justify-center py-4 text-center">
               <GoalProgressRing progressPct={0} state="no_goal" size={120} />
-              <h2 className="mt-4 font-serif text-xl text-[var(--navy)]">
+              <h2 className="mt-4 font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
                 No savings goal set
               </h2>
               <p className="mt-1 max-w-xs text-xs leading-relaxed text-[var(--muted)]">
@@ -162,14 +194,14 @@ export function OverviewView({
                 <button
                   type="button"
                   onClick={() => onNavigate('goals')}
-                  className="btn-primary-ledger min-h-[44px] rounded-lg px-5 py-2.5 text-sm font-bold whitespace-nowrap"
+                  className="btn-primary-ctrl min-h-[44px] rounded-lg px-5 py-2.5 text-sm font-bold whitespace-nowrap"
                 >
                   Create Savings Goal
                 </button>
                 <button
                   type="button"
                   onClick={onOpenSimulator}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] px-4 py-2.5 text-xs font-bold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+                  className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold whitespace-nowrap"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>What if I buy this?</span>
@@ -177,7 +209,7 @@ export function OverviewView({
                 <button
                   type="button"
                   onClick={onOpenDecisionHelper}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] px-4 py-2.5 text-xs font-bold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+                  className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold whitespace-nowrap"
                 >
                   <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Should I buy this?</span>
@@ -188,18 +220,18 @@ export function OverviewView({
             <>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--blue)]">
+                  <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--mint)]">
                     <Target className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span className="truncate">{goalCategoryLabel} Goal</span>
                   </div>
-                  <h2 className="mt-1 truncate font-serif text-xl text-[var(--navy)]">
+                  <h2 className="mt-1 truncate font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
                     {goalCalc.goal?.title}
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => onNavigate('goals')}
-                  className="min-h-[44px] shrink-0 rounded-lg border border-[var(--navy)] px-3.5 py-2 text-xs font-semibold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+                  className="btn-secondary-ctrl min-h-[44px] shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap"
                 >
                   Edit goal
                 </button>
@@ -216,7 +248,7 @@ export function OverviewView({
                     <dt className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                       Target
                     </dt>
-                    <dd className="mt-0.5 font-mono text-sm font-bold text-[var(--navy)] tabular-nums">
+                    <dd className="mt-0.5 font-mono text-sm font-bold text-[var(--white)] tabular-nums">
                       {formatINR(goalCalc.goal!.targetPaise, {
                         compactWhole: true,
                       })}
@@ -226,7 +258,7 @@ export function OverviewView({
                     <dt className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                       Remaining
                     </dt>
-                    <dd className="mt-0.5 font-mono text-sm font-bold text-[var(--navy)] tabular-nums">
+                    <dd className="mt-0.5 font-mono text-sm font-bold text-[var(--white)] tabular-nums">
                       {formatINR(goalCalc.remainingPaise, {
                         compactWhole: true,
                       })}
@@ -236,7 +268,7 @@ export function OverviewView({
                     <dt className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                       Days Left
                     </dt>
-                    <dd className="mt-0.5 font-mono text-sm font-bold text-[var(--navy)] tabular-nums">
+                    <dd className="mt-0.5 font-mono text-sm font-bold text-[var(--white)] tabular-nums">
                       {goalCalc.daysLeft < 0
                         ? 'Expired'
                         : goalCalc.daysLeft === 0
@@ -248,22 +280,22 @@ export function OverviewView({
                     <dt className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
                       Target Date
                     </dt>
-                    <dd className="mt-0.5 font-mono text-sm font-medium text-[var(--navy)] tabular-nums">
+                    <dd className="mt-0.5 font-mono text-sm font-medium text-[var(--white)] tabular-nums">
                       {formatShortDate(goalCalc.goal!.targetDate)}
                     </dd>
                   </div>
                 </dl>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--line)] pt-3.5 text-xs">
-                <p className="leading-relaxed text-[var(--navy)]">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[var(--border)] pt-3.5 text-xs">
+                <p className="leading-relaxed text-[var(--white)]">
                   {goalCalc.dailyCopy}
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={onOpenSimulator}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] px-3.5 py-2 text-xs font-bold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+                    className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold whitespace-nowrap"
                   >
                     <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>What if I buy this?</span>
@@ -271,7 +303,7 @@ export function OverviewView({
                   <button
                     type="button"
                     onClick={onOpenDecisionHelper}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] px-3.5 py-2 text-xs font-bold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+                    className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold whitespace-nowrap"
                   >
                     <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Should I buy this?</span>
@@ -280,7 +312,7 @@ export function OverviewView({
                     <button
                       type="button"
                       onClick={onExtendGoal}
-                      className="btn-primary-ledger min-h-[44px] rounded-lg px-4 py-2 text-xs font-bold whitespace-nowrap"
+                      className="btn-primary-ctrl min-h-[44px] rounded-lg px-4 py-2 text-xs font-bold whitespace-nowrap"
                     >
                       Extend goal
                     </button>
@@ -292,7 +324,7 @@ export function OverviewView({
         </section>
       </div>
 
-      {/* Row 2: Two Dynamic Alerts (Light-blue tint + Soft terracotta tint, dark text) */}
+      {/* Row 2: Two Dynamic Alerts (Mint/Lime dark tint + Coral dark tint) */}
       <section
         aria-label="Live financial alerts"
         className="grid grid-cols-1 gap-4 md:grid-cols-2"
@@ -300,8 +332,12 @@ export function OverviewView({
         {alerts.map((alert) => {
           const isDaily = alert.id === 'daily-savings';
           const containerClass = isDaily
-            ? 'border-[var(--navy)] bg-[var(--surface-tint-blue)] text-[var(--navy)]'
-            : 'border-[var(--expense)]/50 bg-[var(--surface-tint-expense)] text-[var(--navy)]';
+            ? alert.tone === 'positive'
+              ? 'border-[var(--lime)]/45 bg-[var(--surface-tint-lime)] text-[var(--white)]'
+              : alert.tone === 'danger'
+                ? 'border-[var(--coral)]/50 bg-[var(--surface-tint-coral)] text-[var(--white)]'
+                : 'border-[var(--mint)]/40 bg-[var(--surface-tint-mint)] text-[var(--white)]'
+            : 'border-[var(--coral)]/45 bg-[var(--surface-tint-coral)] text-[var(--white)]';
 
           const AlertIcon = isDaily
             ? alert.tone === 'positive'
@@ -313,26 +349,26 @@ export function OverviewView({
 
           const iconColorClass = isDaily
             ? alert.tone === 'positive'
-              ? 'text-[var(--income)]'
+              ? 'text-[var(--lime)]'
               : alert.tone === 'danger'
-                ? 'text-[var(--expense)]'
-                : 'text-[var(--blue)]'
-            : 'text-[var(--expense)]';
+                ? 'text-[var(--coral)]'
+                : 'text-[var(--mint)]'
+            : 'text-[var(--coral)]';
 
           return (
             <div
               key={alert.id}
-              className={`flex items-start gap-3.5 rounded-lg border p-4 shadow-[var(--shadow-warm)] sm:p-5 ${containerClass}`}
+              className={`flex items-start gap-3.5 rounded-xl border p-4 shadow-[var(--shadow-card)] sm:p-5 ${containerClass}`}
             >
               <AlertIcon
                 className={`mt-0.5 h-5 w-5 shrink-0 ${iconColorClass}`}
                 aria-hidden="true"
               />
               <div className="min-w-0">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--navy)]/75">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--white)]/75">
                   {alert.title}
                 </p>
-                <p className="mt-1 text-sm font-semibold leading-relaxed text-[var(--navy)]">
+                <p className="mt-1 text-sm font-semibold leading-relaxed text-[var(--white)]">
                   {alert.message}
                 </p>
               </div>
@@ -345,11 +381,11 @@ export function OverviewView({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <section
           aria-label="Spending by category"
-          className="ledger-card rounded-xl rounded-tl-3xl p-5 sm:p-6 lg:col-span-6"
+          className="ctrl-card rounded-2xl rounded-tl-sm p-5 sm:p-6 lg:col-span-6"
         >
-          <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
+          <div className="mb-4 flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
             <div>
-              <h2 className="font-serif text-xl text-[var(--navy)]">
+              <h2 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
                 Spending by Category
               </h2>
               <p className="text-xs text-[var(--muted)]">
@@ -369,12 +405,12 @@ export function OverviewView({
 
         <section
           aria-label="Weekly spending trend and insights"
-          className="ledger-card flex flex-col justify-between rounded-xl rounded-br-3xl p-5 sm:p-6 lg:col-span-6"
+          className="ctrl-card flex flex-col justify-between rounded-2xl rounded-br-sm p-5 sm:p-6 lg:col-span-6"
         >
           <div>
-            <div className="mb-3 flex items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
+            <div className="mb-3 flex items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
               <div>
-                <h2 className="font-serif text-xl text-[var(--navy)]">
+                <h2 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
                   Weekly Spending
                 </h2>
                 <p className="text-xs text-[var(--muted)]">
@@ -387,25 +423,25 @@ export function OverviewView({
           </div>
 
           {/* Weekly Insight Panel */}
-          <div className="mt-5 border-t border-[var(--line)] pt-4">
+          <div className="mt-5 border-t border-[var(--border)] pt-4">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
               Weekly Comparison Insight
             </p>
             {weeklyInsight.hasPreviousData ? (
-              <div className="mt-2 flex items-start gap-2.5 text-sm text-[var(--navy)]">
+              <div className="mt-2 flex items-start gap-2.5 text-sm text-[var(--white)]">
                 {weeklyInsight.direction === 'less' ? (
                   <TrendingDown
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--income)]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--mint)]"
                     aria-hidden="true"
                   />
                 ) : weeklyInsight.direction === 'more' ? (
                   <TrendingUp
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--expense)]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--coral)]"
                     aria-hidden="true"
                   />
                 ) : (
                   <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--blue)]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--lime)]"
                     aria-hidden="true"
                   />
                 )}
@@ -438,11 +474,11 @@ export function OverviewView({
       {/* Row 4: Recent Activity */}
       <section
         aria-label="Recent activity"
-        className="ledger-card rounded-lg p-5 sm:p-6"
+        className="ctrl-card rounded-2xl p-5 sm:p-6"
       >
-        <div className="mb-4 flex items-center justify-between gap-4 border-b border-[var(--line)] pb-3">
+        <div className="mb-4 flex items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
           <div>
-            <h2 className="font-serif text-xl text-[var(--navy)]">
+            <h2 className="font-sans text-xl font-extrabold tracking-tight text-[var(--white)]">
               Recent Activity
             </h2>
             <p className="text-xs text-[var(--muted)]">
@@ -452,7 +488,7 @@ export function OverviewView({
           <button
             type="button"
             onClick={() => onNavigate('transactions')}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] px-4 py-2 text-xs font-bold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+            className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold whitespace-nowrap"
           >
             <span>View all</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -467,13 +503,13 @@ export function OverviewView({
             <button
               type="button"
               onClick={onQuickAdd}
-              className="btn-primary-ledger mt-3 min-h-[44px] rounded-lg px-5 py-2.5 text-xs font-bold whitespace-nowrap"
+              className="btn-primary-ctrl mt-3 min-h-[44px] rounded-lg px-5 py-2.5 text-xs font-bold whitespace-nowrap"
             >
               Add First Transaction
             </button>
           </div>
         ) : (
-          <ul className="divide-y divide-[var(--line)]">
+          <ul className="divide-y divide-[var(--border)]">
             {recentTransactions.map((tx) => {
               const isIncome = tx.type === 'in';
               return (
@@ -485,8 +521,8 @@ export function OverviewView({
                     <div
                       className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
                         isIncome
-                          ? 'border-[var(--income)]/40 bg-[var(--surface-tint-income)] text-[var(--income)]'
-                          : 'border-[var(--expense)]/40 bg-[var(--surface-tint-expense)] text-[var(--expense)]'
+                          ? 'border-[var(--emerald)]/45 bg-[var(--surface-tint-emerald)] text-[var(--mint)]'
+                          : 'border-[var(--coral)]/45 bg-[var(--surface-tint-coral)] text-[var(--coral)]'
                       }`}
                     >
                       {isIncome ? (
@@ -496,7 +532,7 @@ export function OverviewView({
                       )}
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-[var(--navy)]">
+                      <p className="truncate text-sm font-semibold text-[var(--white)]">
                         {tx.note || tx.category}
                       </p>
                       <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[var(--muted)]">
@@ -511,7 +547,7 @@ export function OverviewView({
 
                   <p
                     className={`shrink-0 font-mono text-sm font-bold tabular-nums sm:text-right sm:text-base ${
-                      isIncome ? 'text-[var(--income)]' : 'text-[var(--expense)]'
+                      isIncome ? 'text-[var(--mint)]' : 'text-[var(--coral)]'
                     }`}
                   >
                     {isIncome

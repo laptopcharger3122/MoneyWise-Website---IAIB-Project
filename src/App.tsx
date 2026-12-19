@@ -478,33 +478,35 @@ export default function App() {
   return (
     <>
       <div
-        className={`ledger-page-bg min-h-screen text-[var(--navy)] transition-opacity duration-500 ${
+        className={`ctrl-page-bg min-h-screen text-[var(--white)] transition-opacity duration-500 ${
           shellVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
         aria-hidden={introMode !== null && !dashboardRevealed}
       >
-        {/* Desktop Sidebar (Navy with Cream text, Blue active + Gold marker) */}
+        <div aria-hidden="true" className="ctrl-ambient-layer" />
+
+        {/* Desktop Sidebar (Midnight elevated surface, warm white text, lime active indicator with glow) */}
         <aside
           aria-label="Primary navigation"
-          className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col justify-between border-r border-[var(--gold)]/25 bg-[var(--navy)] px-5 py-6 text-[var(--cream)] lg:flex"
+          className="ctrl-sidebar fixed inset-y-0 left-0 z-30 hidden w-64 flex-col justify-between border-r border-[var(--border)] px-5 py-6 text-[var(--white)] lg:flex"
         >
           <div className="space-y-8">
             <div>
               <div className="flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--gold)]"
+                  className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--lime)] shadow-[var(--glow-lime)]"
                 />
                 <span
                   data-brand-target
-                  className={`inline-block font-serif text-[1.55rem] leading-none tracking-tight text-[var(--cream)] whitespace-nowrap ${
+                  className={`inline-block font-sans text-[1.55rem] leading-none font-black tracking-tight text-[var(--white)] whitespace-nowrap ${
                     introMode !== null ? 'invisible' : 'visible'
                   }`}
                 >
                   MoneyWise
                 </span>
               </div>
-              <p className="mt-1.5 text-xs text-[var(--blue-light)]">
+              <p className="mt-1.5 text-xs text-[var(--muted)]">
                 Make Every Rupee Count
               </p>
             </div>
@@ -512,7 +514,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => openQuickAdd(null)}
-            className="btn-primary-ledger flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg border border-[var(--gold)]/40 px-4 py-2.5 text-sm font-bold whitespace-nowrap"
+            className="btn-primary-ctrl flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-extrabold whitespace-nowrap"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Add Transaction</span>
@@ -527,10 +529,10 @@ export default function App() {
                   type="button"
                   onClick={() => setActiveTab(id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
+                  className={`relative flex min-h-[44px] w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-[var(--blue)] text-[var(--cream)]'
-                      : 'text-[var(--cream)]/80 hover:bg-[var(--cream)]/10 hover:text-[var(--cream)]'
+                      ? 'ctrl-active-glow bg-[var(--lime)] text-[var(--bg)] font-bold'
+                      : 'text-[var(--white)]/80 hover:bg-[var(--surface-2)] hover:text-[var(--white)]'
                   }`}
                 >
                   <span className="flex items-center gap-3">
@@ -540,7 +542,7 @@ export default function App() {
                   {active && (
                     <span
                       aria-hidden="true"
-                      className="h-2 w-2 shrink-0 rounded-full bg-[var(--gold)]"
+                      className="h-2 w-2 shrink-0 rounded-full bg-[var(--bg)]"
                     />
                   )}
                 </button>
@@ -549,8 +551,8 @@ export default function App() {
           </nav>
         </div>
 
-        <div className="border-t border-[var(--cream)]/15 pt-4 text-xs text-[var(--cream)]/75">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--blue-light)]">
+        <div className="border-t border-[var(--border)] pt-4 text-xs text-[var(--muted)]">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--mint)]">
             Classes 9–12 Edition
           </p>
           <p className="mt-1 leading-relaxed">
@@ -560,17 +562,17 @@ export default function App() {
       </aside>
 
       {/* Main Content Shell */}
-      <div className="flex min-h-screen flex-col pb-24 lg:pl-64 lg:pb-10">
+      <div className="relative z-10 flex min-h-screen flex-col pb-24 lg:pl-64 lg:pb-10">
         {/* Mobile Non-Sticky Compact Header */}
-        <header className="flex items-center justify-between gap-3 border-b border-[var(--gold)]/30 bg-[var(--navy)] px-4 py-3 text-[var(--cream)] lg:hidden">
+        <header className="flex items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)]/95 px-4 py-3 text-[var(--white)] lg:hidden">
           <div className="flex min-w-0 items-center gap-2">
             <span
               aria-hidden="true"
-              className="h-2 w-2 shrink-0 rounded-full bg-[var(--gold)]"
+              className="h-2 w-2 shrink-0 rounded-full bg-[var(--lime)] shadow-[var(--glow-lime)]"
             />
             <span
               data-brand-target
-              className={`inline-block font-serif text-xl leading-none tracking-tight text-[var(--cream)] whitespace-nowrap ${
+              className={`inline-block font-sans text-xl leading-none font-black tracking-tight text-[var(--white)] whitespace-nowrap ${
                 introMode !== null ? 'invisible' : 'visible'
               }`}
             >
@@ -580,7 +582,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => openQuickAdd(null)}
-            className="btn-primary-ledger inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border border-[var(--gold)]/40 px-3.5 py-2 text-xs font-bold whitespace-nowrap"
+            className="btn-primary-ctrl inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-extrabold whitespace-nowrap"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Add Entry</span>
@@ -596,10 +598,10 @@ export default function App() {
           {(!initial.storageAvailable || initial.recoveredFromError) && (
             <div
               role="status"
-              className="mb-5 flex items-start gap-2.5 rounded-lg border border-[var(--expense)] bg-[var(--surface-tint-expense)] px-4 py-3 text-xs font-medium text-[var(--navy)]"
+              className="mb-5 flex items-start gap-2.5 rounded-lg border border-[var(--coral)]/45 bg-[var(--surface-tint-coral)] px-4 py-3 text-xs font-medium text-[var(--white)]"
             >
               <AlertTriangle
-                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--expense)]"
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--coral)]"
                 aria-hidden="true"
               />
               <span>
@@ -610,14 +612,14 @@ export default function App() {
             </div>
           )}
 
-          {/* Demo Data Banner (Gold-tinted strip with navy text) */}
+          {/* Demo Data Banner (Amber-tinted dark strip) */}
           {meta.isDemoData && (
-            <div className="mb-6 flex flex-col justify-between gap-3 rounded-lg border border-[var(--gold)] bg-[var(--surface-tint-gold)] px-4 py-3.5 text-[var(--navy)] shadow-[var(--shadow-warm)] sm:flex-row sm:items-center sm:px-5">
+            <div className="mb-6 flex flex-col justify-between gap-3 rounded-lg border border-[var(--amber)]/45 bg-[var(--surface-tint-amber)] px-4 py-3.5 text-[var(--white)] shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:px-5">
               <div className="min-w-0">
-                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--navy)]">
+                <p className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--amber)]">
                   DEMO DATA – fictional
                 </p>
-                <p className="mt-0.5 text-xs text-[var(--navy)]/85">
+                <p className="mt-0.5 text-xs text-[var(--white)]/85">
                   Exploring with 5 weeks of sample student entries. Switch to a
                   blank ledger whenever you are ready.
                 </p>
@@ -626,14 +628,14 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setConfirmState({ kind: 'start_empty' })}
-                  className="btn-primary-ledger min-h-[44px] rounded-lg px-3.5 py-2 text-xs font-bold whitespace-nowrap"
+                  className="btn-primary-ctrl min-h-[44px] rounded-lg px-3.5 py-2 text-xs font-extrabold whitespace-nowrap"
                 >
                   Start with empty tracker
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmState({ kind: 'reload_demo' })}
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[var(--navy)] bg-[var(--cream-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 whitespace-nowrap"
+                  className="btn-secondary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[var(--surface-2)] px-3.5 py-2 text-xs font-semibold whitespace-nowrap"
                 >
                   <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Reload demo</span>
@@ -643,19 +645,22 @@ export default function App() {
           )}
 
           {/* Page Title */}
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--line)] pb-4">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
             <div>
-              <h1 className="font-serif text-3xl tracking-tight text-[var(--navy)] sm:text-4xl">
+              <h1
+                className="font-sans font-black leading-none tracking-tight text-[var(--white)]"
+                style={{ fontSize: 'clamp(1.85rem, 4.5vw, 2.75rem)' }}
+              >
                 {pageHeading[activeTab].title}
               </h1>
-              <p className="mt-1 text-xs text-[var(--muted)] sm:text-sm">
+              <p className="mt-1.5 text-xs text-[var(--muted)] sm:text-sm">
                 {pageHeading[activeTab].subtitle}
               </p>
             </div>
             <button
               type="button"
               onClick={() => openQuickAdd(null)}
-              className="hidden min-h-[44px] items-center gap-2 rounded-lg border border-[var(--navy)] bg-[var(--cream-surface)] px-4 py-2 text-xs font-bold text-[var(--navy)] transition-colors hover:bg-[var(--navy)]/5 lg:inline-flex whitespace-nowrap"
+              className="btn-secondary-ctrl hidden min-h-[44px] items-center gap-2 rounded-lg bg-[var(--surface)] px-4 py-2 text-xs font-bold lg:inline-flex whitespace-nowrap"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Quick Add</span>
@@ -733,10 +738,10 @@ export default function App() {
         </main>
       </div>
 
-      {/* Mobile Fixed Bottom Navigation (Navy with Cream text, Blue active + Gold marker) */}
+      {/* Mobile Fixed Bottom Navigation (Elevated midnight surface, glowing lime active indicator) */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed right-0 bottom-0 left-0 z-40 grid h-16 grid-cols-5 border-t border-[var(--gold)]/30 bg-[var(--navy)] text-[var(--cream)] lg:hidden"
+        className="fixed right-0 bottom-0 left-0 z-40 grid h-16 grid-cols-5 border-t border-[var(--border)] bg-[var(--surface)]/95 text-[var(--white)] backdrop-blur-sm lg:hidden"
       >
         {NAV_ITEMS.map(({ id, shortLabel, Icon }) => {
           const active = activeTab === id;
@@ -748,14 +753,14 @@ export default function App() {
               aria-current={active ? 'page' : undefined}
               className={`relative flex min-h-[44px] flex-col items-center justify-center gap-1 px-0.5 transition-colors ${
                 active
-                  ? 'bg-[var(--blue)] text-[var(--cream)]'
-                  : 'text-[var(--cream)]/75 hover:text-[var(--cream)]'
+                  ? 'bg-[var(--surface-tint-lime)] text-[var(--lime)]'
+                  : 'text-[var(--muted)] hover:text-[var(--white)]'
               }`}
             >
               {active && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 right-3 left-3 h-0.5 bg-[var(--gold)]"
+                  className="absolute top-0 right-2 left-2 h-0.5 rounded-full bg-[var(--lime)] shadow-[var(--glow-lime)]"
                 />
               )}
               <Icon className="h-5 w-5" aria-hidden="true" />
@@ -882,7 +887,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-3 bottom-20 left-3 z-50 mx-auto flex max-w-md items-center justify-between gap-2 rounded-xl border border-[var(--gold)] bg-[var(--navy)] px-4 py-2.5 text-[var(--cream)] shadow-[var(--shadow-warm)] lg:right-6 lg:bottom-6 lg:left-auto lg:min-w-[320px]"
+          className="fixed right-3 bottom-20 left-3 z-50 mx-auto flex max-w-md items-center justify-between gap-2 rounded-xl border border-[var(--lime)]/45 bg-[var(--surface-2)] px-4 py-2.5 text-[var(--white)] shadow-[var(--shadow-card)] lg:right-6 lg:bottom-6 lg:left-auto lg:min-w-[320px]"
         >
           <span className="truncate text-xs font-semibold sm:text-sm">
             Transaction deleted.
@@ -891,7 +896,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleUndoDelete}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-[var(--gold)] px-3.5 py-2 text-xs font-bold text-[var(--navy)] transition-opacity hover:opacity-95 whitespace-nowrap"
+              className="btn-primary-ctrl inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-extrabold whitespace-nowrap"
             >
               <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Undo</span>
@@ -900,7 +905,7 @@ export default function App() {
               type="button"
               onClick={clearUndoToast}
               aria-label="Dismiss undo notice"
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[var(--cream)]/75 transition-colors hover:bg-[var(--cream)]/10 hover:text-[var(--cream)]"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[var(--muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--white)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
